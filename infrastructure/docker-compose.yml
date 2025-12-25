@@ -1,0 +1,98 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:16-alpine
+    container_name: linkedeye-db
+    environment:
+      POSTGRES_DB: linkedeye_finspot
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ../database/schemas/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - linkedeye-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis Cache (Optional)
+  redis:
+    image: redis:7-alpine
+    container_name: linkedeye-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - linkedeye-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Node.js Backend API
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: linkedeye-backend
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: linkedeye_finspot
+      DB_USER: postgres
+      DB_PASSWORD: postgres123
+      JWT_SECRET: linkedeye-jwt-secret-change-in-production
+      CORS_ORIGIN: http://localhost:5000
+    ports:
+      - "3000:3000"
+    volumes:
+      - ../backend:/app
+      - /app/node_modules
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - linkedeye-network
+    command: npm run dev
+
+  # Python Flask Frontend
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+    container_name: linkedeye-frontend
+    environment:
+      FLASK_APP: run.py
+      FLASK_ENV: development
+      FLASK_DEBUG: "True"
+      FLASK_PORT: 5000
+      API_BASE_URL: http://backend:3000/api/v1
+      SECRET_KEY: linkedeye-flask-secret-change-in-production
+    ports:
+      - "5000:5000"
+    volumes:
+      - ../frontend:/app
+    depends_on:
+      - backend
+    networks:
+      - linkedeye-network
+    command: python run.py
+
+networks:
+  linkedeye-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:

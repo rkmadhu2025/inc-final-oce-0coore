@@ -1,0 +1,240 @@
+{% extends "layouts/dashboard_layout.html" %}
+
+{% block title %}Analytics | LinkedEye-FinSpot{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Analytics Dashboard</h1>
+        <p class="page-subtitle">Insights and performance metrics</p>
+    </div>
+    <div style="display: flex; gap: 12px;">
+        <select class="filter-select">
+            <option value="7d">Last 7 Days</option>
+            <option value="30d" selected>Last 30 Days</option>
+            <option value="90d">Last 90 Days</option>
+            <option value="1y">Last Year</option>
+        </select>
+        <a href="{{ url_for('analytics.reports') }}" class="btn btn-secondary">
+            <i class="fas fa-file-alt"></i>
+            Reports
+        </a>
+        <button class="btn btn-primary">
+            <i class="fas fa-download"></i>
+            Export
+        </button>
+    </div>
+</div>
+
+<!-- KPI Cards -->
+<div class="grid grid-cols-4" style="margin-bottom: 24px;">
+    <div class="stat-card">
+        <div class="stat-icon info">
+            <i class="fas fa-ticket-alt"></i>
+        </div>
+        <div class="stat-content">
+            <h3>1,247</h3>
+            <p>Total Incidents</p>
+            <span style="font-size: 12px; color: var(--success);">↑ 12% vs last period</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon success">
+            <i class="fas fa-clock"></i>
+        </div>
+        <div class="stat-content">
+            <h3>4.2h</h3>
+            <p>Avg Resolution Time</p>
+            <span style="font-size: 12px; color: var(--success);">↓ 18% improvement</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon warning">
+            <i class="fas fa-percentage"></i>
+        </div>
+        <div class="stat-content">
+            <h3>94.5%</h3>
+            <p>SLA Compliance</p>
+            <span style="font-size: 12px; color: var(--danger);">↓ 2% vs target</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon danger">
+            <i class="fas fa-user-check"></i>
+        </div>
+        <div class="stat-content">
+            <h3>87%</h3>
+            <p>Customer Satisfaction</p>
+            <span style="font-size: 12px; color: var(--success);">↑ 5% improvement</span>
+        </div>
+    </div>
+</div>
+
+<div class="grid grid-cols-2" style="gap: 24px; margin-bottom: 24px;">
+    <!-- Incidents Trend Chart -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Incident Trend</h3>
+        </div>
+        <div class="card-body">
+            <canvas id="incidentTrendChart" height="250"></canvas>
+        </div>
+    </div>
+
+    <!-- Resolution Time Chart -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Resolution Time by Priority</h3>
+        </div>
+        <div class="card-body">
+            <canvas id="resolutionChart" height="250"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="grid grid-cols-3" style="gap: 24px;">
+    <!-- Category Distribution -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Incidents by Category</h3>
+        </div>
+        <div class="card-body">
+            <canvas id="categoryChart" height="200"></canvas>
+        </div>
+    </div>
+
+    <!-- Top Assignees -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Top Performers</h3>
+        </div>
+        <div class="card-body">
+            <div class="list-group">
+                <div class="list-group-item" style="display: flex; justify-content: space-between;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div class="user-avatar">JD</div>
+                        <span>John Doe</span>
+                    </div>
+                    <span class="badge badge-success">156 resolved</span>
+                </div>
+                <div class="list-group-item" style="display: flex; justify-content: space-between;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div class="user-avatar">JS</div>
+                        <span>Jane Smith</span>
+                    </div>
+                    <span class="badge badge-success">142 resolved</span>
+                </div>
+                <div class="list-group-item" style="display: flex; justify-content: space-between;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div class="user-avatar">MJ</div>
+                        <span>Mike Johnson</span>
+                    </div>
+                    <span class="badge badge-success">128 resolved</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLA Metrics -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">SLA Performance</h3>
+        </div>
+        <div class="card-body">
+            <div style="margin-bottom: 20px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <span>Critical (4h)</span>
+                    <span>92%</span>
+                </div>
+                <div style="height: 8px; background: var(--gray-200); border-radius: 4px;">
+                    <div style="width: 92%; height: 100%; background: var(--success); border-radius: 4px;"></div>
+                </div>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <span>High (8h)</span>
+                    <span>95%</span>
+                </div>
+                <div style="height: 8px; background: var(--gray-200); border-radius: 4px;">
+                    <div style="width: 95%; height: 100%; background: var(--success); border-radius: 4px;"></div>
+                </div>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <span>Medium (24h)</span>
+                    <span>98%</span>
+                </div>
+                <div style="height: 8px; background: var(--gray-200); border-radius: 4px;">
+                    <div style="width: 98%; height: 100%; background: var(--success); border-radius: 4px;"></div>
+                </div>
+            </div>
+            <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <span>Low (72h)</span>
+                    <span>99%</span>
+                </div>
+                <div style="height: 8px; background: var(--gray-200); border-radius: 4px;">
+                    <div style="width: 99%; height: 100%; background: var(--success); border-radius: 4px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Incident Trend Chart
+    new Chart(document.getElementById('incidentTrendChart'), {
+        type: 'line',
+        data: {
+            labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+            datasets: [{
+                label: 'Incidents',
+                data: [245, 312, 287, 403],
+                borderColor: '#3b82f6',
+                backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false } }
+        }
+    });
+
+    // Resolution Time Chart
+    new Chart(document.getElementById('resolutionChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Critical', 'High', 'Medium', 'Low'],
+            datasets: [{
+                label: 'Hours',
+                data: [2.1, 5.4, 12.3, 24.8],
+                backgroundColor: ['#ef4444', '#f59e0b', '#3b82f6', '#6b7280']
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false } }
+        }
+    });
+
+    // Category Chart
+    new Chart(document.getElementById('categoryChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Network', 'Application', 'Database', 'Security', 'Other'],
+            datasets: [{
+                data: [35, 28, 18, 12, 7],
+                backgroundColor: ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#6b7280']
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+});
+</script>
+{% endblock %}

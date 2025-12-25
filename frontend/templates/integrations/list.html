@@ -1,0 +1,174 @@
+{% extends "layouts/dashboard_layout.html" %}
+
+{% block title %}Integrations | LinkedEye-FinSpot{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Integrations</h1>
+        <p class="page-subtitle">Connect with external services and tools</p>
+    </div>
+    <button class="btn btn-primary">
+        <i class="fas fa-plus"></i>
+        Add Integration
+    </button>
+</div>
+
+<!-- Active Integrations -->
+<div class="card" style="margin-bottom: 24px;">
+    <div class="card-header">
+        <h3 class="card-title">Active Integrations</h3>
+    </div>
+    <div class="card-body">
+        <div class="grid grid-cols-3" style="gap: 24px;">
+            <!-- Slack -->
+            <div class="integration-card" style="border: 1px solid var(--border-color); border-radius: 8px; padding: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div style="width: 48px; height: 48px; background: #4A154B; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fab fa-slack" style="color: white; font-size: 24px;"></i>
+                        </div>
+                        <div>
+                            <h4 style="font-weight: 600;">Slack</h4>
+                            <span class="badge badge-success">Connected</span>
+                        </div>
+                    </div>
+                </div>
+                <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 16px;">
+                    Send notifications to Slack channels for incidents and changes.
+                </p>
+                <div style="display: flex; gap: 8px;">
+                    <button class="btn btn-secondary btn-sm">Configure</button>
+                    <button class="btn btn-danger btn-sm">Disconnect</button>
+                </div>
+            </div>
+
+            <!-- PagerDuty -->
+            <div class="integration-card" style="border: 1px solid var(--border-color); border-radius: 8px; padding: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div style="width: 48px; height: 48px; background: #06AC38; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-pager" style="color: white; font-size: 20px;"></i>
+                        </div>
+                        <div>
+                            <h4 style="font-weight: 600;">PagerDuty</h4>
+                            <span class="badge badge-success">Connected</span>
+                        </div>
+                    </div>
+                </div>
+                <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 16px;">
+                    Escalate critical incidents to on-call engineers.
+                </p>
+                <div style="display: flex; gap: 8px;">
+                    <button class="btn btn-secondary btn-sm">Configure</button>
+                    <button class="btn btn-danger btn-sm">Disconnect</button>
+                </div>
+            </div>
+
+            <!-- Jira -->
+            <div class="integration-card" style="border: 1px solid var(--border-color); border-radius: 8px; padding: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div style="width: 48px; height: 48px; background: #0052CC; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fab fa-jira" style="color: white; font-size: 24px;"></i>
+                        </div>
+                        <div>
+                            <h4 style="font-weight: 600;">Jira</h4>
+                            <span class="badge badge-success">Connected</span>
+                        </div>
+                    </div>
+                </div>
+                <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 16px;">
+                    Sync incidents with Jira issues for tracking.
+                </p>
+                <div style="display: flex; gap: 8px;">
+                    <button class="btn btn-secondary btn-sm">Configure</button>
+                    <button class="btn btn-danger btn-sm">Disconnect</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Available Integrations -->
+<div class="card">
+    <div class="card-header">
+        <h3 class="card-title">Available Integrations</h3>
+    </div>
+    <div class="card-body">
+        <div class="grid grid-cols-4" style="gap: 20px;">
+            <!-- Microsoft Teams -->
+            <div class="integration-card" style="border: 1px solid var(--border-color); border-radius: 8px; padding: 16px; text-align: center;">
+                <div style="width: 48px; height: 48px; background: #6264A7; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;">
+                    <i class="fab fa-microsoft" style="color: white; font-size: 24px;"></i>
+                </div>
+                <h4 style="font-weight: 600; margin-bottom: 8px;">Microsoft Teams</h4>
+                <button class="btn btn-primary btn-sm">Connect</button>
+            </div>
+
+            <!-- ServiceNow -->
+            <div class="integration-card" style="border: 1px solid var(--border-color); border-radius: 8px; padding: 16px; text-align: center;">
+                <div style="width: 48px; height: 48px; background: #62D84E; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;">
+                    <i class="fas fa-cloud" style="color: white; font-size: 20px;"></i>
+                </div>
+                <h4 style="font-weight: 600; margin-bottom: 8px;">ServiceNow</h4>
+                <button class="btn btn-primary btn-sm">Connect</button>
+            </div>
+
+            <!-- Datadog -->
+            <div class="integration-card" style="border: 1px solid var(--border-color); border-radius: 8px; padding: 16px; text-align: center;">
+                <div style="width: 48px; height: 48px; background: #632CA6; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;">
+                    <i class="fas fa-dog" style="color: white; font-size: 20px;"></i>
+                </div>
+                <h4 style="font-weight: 600; margin-bottom: 8px;">Datadog</h4>
+                <button class="btn btn-primary btn-sm">Connect</button>
+            </div>
+
+            <!-- AWS CloudWatch -->
+            <div class="integration-card" style="border: 1px solid var(--border-color); border-radius: 8px; padding: 16px; text-align: center;">
+                <div style="width: 48px; height: 48px; background: #FF9900; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;">
+                    <i class="fab fa-aws" style="color: white; font-size: 24px;"></i>
+                </div>
+                <h4 style="font-weight: 600; margin-bottom: 8px;">AWS CloudWatch</h4>
+                <button class="btn btn-primary btn-sm">Connect</button>
+            </div>
+
+            <!-- Prometheus -->
+            <div class="integration-card" style="border: 1px solid var(--border-color); border-radius: 8px; padding: 16px; text-align: center;">
+                <div style="width: 48px; height: 48px; background: #E6522C; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;">
+                    <i class="fas fa-fire" style="color: white; font-size: 20px;"></i>
+                </div>
+                <h4 style="font-weight: 600; margin-bottom: 8px;">Prometheus</h4>
+                <button class="btn btn-primary btn-sm">Connect</button>
+            </div>
+
+            <!-- Grafana -->
+            <div class="integration-card" style="border: 1px solid var(--border-color); border-radius: 8px; padding: 16px; text-align: center;">
+                <div style="width: 48px; height: 48px; background: #F46800; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;">
+                    <i class="fas fa-chart-area" style="color: white; font-size: 20px;"></i>
+                </div>
+                <h4 style="font-weight: 600; margin-bottom: 8px;">Grafana</h4>
+                <button class="btn btn-primary btn-sm">Connect</button>
+            </div>
+
+            <!-- GitHub -->
+            <div class="integration-card" style="border: 1px solid var(--border-color); border-radius: 8px; padding: 16px; text-align: center;">
+                <div style="width: 48px; height: 48px; background: #24292E; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;">
+                    <i class="fab fa-github" style="color: white; font-size: 24px;"></i>
+                </div>
+                <h4 style="font-weight: 600; margin-bottom: 8px;">GitHub</h4>
+                <button class="btn btn-primary btn-sm">Connect</button>
+            </div>
+
+            <!-- Opsgenie -->
+            <div class="integration-card" style="border: 1px solid var(--border-color); border-radius: 8px; padding: 16px; text-align: center;">
+                <div style="width: 48px; height: 48px; background: #0052CC; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;">
+                    <i class="fas fa-bell" style="color: white; font-size: 20px;"></i>
+                </div>
+                <h4 style="font-weight: 600; margin-bottom: 8px;">Opsgenie</h4>
+                <button class="btn btn-primary btn-sm">Connect</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

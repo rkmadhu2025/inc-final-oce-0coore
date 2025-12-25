@@ -1,0 +1,62 @@
+<!-- Top Header -->
+<header class="header">
+    <div class="header-left">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search incidents, changes, assets...">
+            <kbd>⌘K</kbd>
+        </div>
+    </div>
+
+    <div class="header-right">
+        <!-- Quick Actions -->
+        <button class="header-btn" title="Create New">
+            <i class="fas fa-plus"></i>
+        </button>
+
+        <!-- Notifications -->
+        <button class="header-btn" title="Notifications">
+            <i class="fas fa-bell"></i>
+            <span class="badge">3</span>
+        </button>
+
+        <!-- Help -->
+        <button class="header-btn" title="Help">
+            <i class="fas fa-question-circle"></i>
+        </button>
+
+        <!-- User Menu -->
+        <div class="dropdown">
+            <div class="user-menu dropdown-trigger">
+                <div class="user-avatar">
+                    {% if user and user.first_name %}
+                        {{ user.first_name[0] }}{{ user.last_name[0] if user.last_name else '' }}
+                    {% else %}
+                        AD
+                    {% endif %}
+                </div>
+                <div class="user-info">
+                    <div class="name">{{ user.first_name if user else 'Admin' }} {{ user.last_name if user else 'User' }}</div>
+                    <div class="role">{{ user.role if user else 'Administrator' }}</div>
+                </div>
+                <i class="fas fa-chevron-down" style="color: #9ca3af; font-size: 12px;"></i>
+            </div>
+
+            <div class="dropdown-menu">
+                <a href="#" class="dropdown-item">
+                    <i class="fas fa-user"></i>
+                    Profile
+                </a>
+                <a href="{{ url_for('admin.settings') }}" class="dropdown-item">
+                    <i class="fas fa-cog"></i>
+                    Settings
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="{{ url_for('auth.logout') }}" class="dropdown-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </a>
+            </div>
+        </div>
+    </div>
+</header>

@@ -1,0 +1,163 @@
+{% extends "layouts/dashboard_layout.html" %}
+
+{% block title %}Users | LinkedEye-FinSpot{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">User Management</h1>
+        <p class="page-subtitle">Manage system users and permissions</p>
+    </div>
+    <button class="btn btn-primary">
+        <i class="fas fa-user-plus"></i>
+        Add User
+    </button>
+</div>
+
+<!-- Stats -->
+<div class="grid grid-cols-4" style="margin-bottom: 24px;">
+    <div class="stat-card">
+        <div class="stat-icon info">
+            <i class="fas fa-users"></i>
+        </div>
+        <div class="stat-content">
+            <h3>156</h3>
+            <p>Total Users</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon success">
+            <i class="fas fa-user-check"></i>
+        </div>
+        <div class="stat-content">
+            <h3>142</h3>
+            <p>Active</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon warning">
+            <i class="fas fa-user-clock"></i>
+        </div>
+        <div class="stat-content">
+            <h3>8</h3>
+            <p>Pending</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon danger">
+            <i class="fas fa-user-slash"></i>
+        </div>
+        <div class="stat-content">
+            <h3>6</h3>
+            <p>Disabled</p>
+        </div>
+    </div>
+</div>
+
+<!-- Users Table -->
+<div class="card">
+    <div class="card-header">
+        <h3 class="card-title">All Users</h3>
+        <div class="filter-group">
+            <input type="text" class="form-control" placeholder="Search users..." style="width: 200px;">
+            <select class="filter-select">
+                <option value="">All Roles</option>
+                <option value="admin">Admin</option>
+                <option value="manager">Manager</option>
+                <option value="technician">Technician</option>
+                <option value="viewer">Viewer</option>
+            </select>
+        </div>
+    </div>
+    <div class="card-body" style="padding: 0;">
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Department</th>
+                        <th>Status</th>
+                        <th>Last Login</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <div class="user-avatar">JD</div>
+                                <span>John Doe</span>
+                            </div>
+                        </td>
+                        <td>john.doe@linkedeye.com</td>
+                        <td><span class="badge badge-danger">Admin</span></td>
+                        <td>IT Operations</td>
+                        <td><span class="badge badge-success">Active</span></td>
+                        <td>2024-01-21 09:30</td>
+                        <td>
+                            <button class="btn btn-secondary btn-sm"><i class="fas fa-edit"></i></button>
+                            <button class="btn btn-secondary btn-sm"><i class="fas fa-key"></i></button>
+                            <button class="btn btn-danger btn-sm"><i class="fas fa-ban"></i></button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <div class="user-avatar">JS</div>
+                                <span>Jane Smith</span>
+                            </div>
+                        </td>
+                        <td>jane.smith@linkedeye.com</td>
+                        <td><span class="badge badge-warning">Manager</span></td>
+                        <td>Network Team</td>
+                        <td><span class="badge badge-success">Active</span></td>
+                        <td>2024-01-21 08:15</td>
+                        <td>
+                            <button class="btn btn-secondary btn-sm"><i class="fas fa-edit"></i></button>
+                            <button class="btn btn-secondary btn-sm"><i class="fas fa-key"></i></button>
+                            <button class="btn btn-danger btn-sm"><i class="fas fa-ban"></i></button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <div class="user-avatar">MJ</div>
+                                <span>Mike Johnson</span>
+                            </div>
+                        </td>
+                        <td>mike.johnson@linkedeye.com</td>
+                        <td><span class="badge badge-info">Technician</span></td>
+                        <td>Database Team</td>
+                        <td><span class="badge badge-success">Active</span></td>
+                        <td>2024-01-20 17:45</td>
+                        <td>
+                            <button class="btn btn-secondary btn-sm"><i class="fas fa-edit"></i></button>
+                            <button class="btn btn-secondary btn-sm"><i class="fas fa-key"></i></button>
+                            <button class="btn btn-danger btn-sm"><i class="fas fa-ban"></i></button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <div class="user-avatar">SW</div>
+                                <span>Sarah Wilson</span>
+                            </div>
+                        </td>
+                        <td>sarah.wilson@linkedeye.com</td>
+                        <td><span class="badge badge-secondary">Viewer</span></td>
+                        <td>Management</td>
+                        <td><span class="badge badge-warning">Pending</span></td>
+                        <td>Never</td>
+                        <td>
+                            <button class="btn btn-success btn-sm"><i class="fas fa-check"></i></button>
+                            <button class="btn btn-danger btn-sm"><i class="fas fa-times"></i></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

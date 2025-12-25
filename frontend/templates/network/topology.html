@@ -1,0 +1,152 @@
+{% extends "layouts/dashboard_layout.html" %}
+
+{% block title %}Network Topology | LinkedEye-FinSpot{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Network Topology</h1>
+        <p class="page-subtitle">Visual network infrastructure map</p>
+    </div>
+    <div style="display: flex; gap: 12px;">
+        <a href="{{ url_for('network.devices') }}" class="btn btn-secondary">
+            <i class="fas fa-list"></i>
+            Device List
+        </a>
+        <button class="btn btn-primary">
+            <i class="fas fa-sync-alt"></i>
+            Refresh
+        </button>
+    </div>
+</div>
+
+<!-- Network Status -->
+<div class="grid grid-cols-4" style="margin-bottom: 24px;">
+    <div class="stat-card">
+        <div class="stat-icon success">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="stat-content">
+            <h3>156</h3>
+            <p>Devices Online</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon danger">
+            <i class="fas fa-times-circle"></i>
+        </div>
+        <div class="stat-content">
+            <h3>3</h3>
+            <p>Devices Offline</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon warning">
+            <i class="fas fa-exclamation-triangle"></i>
+        </div>
+        <div class="stat-content">
+            <h3>8</h3>
+            <p>Warnings</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon info">
+            <i class="fas fa-chart-line"></i>
+        </div>
+        <div class="stat-content">
+            <h3>99.7%</h3>
+            <p>Uptime</p>
+        </div>
+    </div>
+</div>
+
+<!-- Topology Map -->
+<div class="card">
+    <div class="card-header">
+        <h3 class="card-title">Network Map</h3>
+        <div style="display: flex; gap: 12px;">
+            <span class="badge badge-success"><span class="priority-dot" style="background: #10b981;"></span> Online</span>
+            <span class="badge badge-danger"><span class="priority-dot" style="background: #ef4444;"></span> Offline</span>
+            <span class="badge badge-warning"><span class="priority-dot" style="background: #f59e0b;"></span> Warning</span>
+        </div>
+    </div>
+    <div class="card-body">
+        <div id="topology-container" style="height: 500px; background: var(--gray-50); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 24px;">
+            <!-- Network Diagram Placeholder -->
+            <div style="text-align: center;">
+                <div style="display: flex; justify-content: center; gap: 80px; margin-bottom: 40px;">
+                    <div class="network-node" style="background: #10b981;">
+                        <i class="fas fa-cloud" style="font-size: 24px; color: white;"></i>
+                        <span style="display: block; margin-top: 8px; font-size: 12px;">Internet</span>
+                    </div>
+                </div>
+                <div style="width: 2px; height: 40px; background: var(--border-color); margin: 0 auto;"></div>
+                <div style="display: flex; justify-content: center; gap: 40px; margin: 20px 0;">
+                    <div class="network-node" style="background: #3b82f6;">
+                        <i class="fas fa-shield-alt" style="font-size: 20px; color: white;"></i>
+                        <span style="display: block; margin-top: 8px; font-size: 12px;">Firewall-01</span>
+                    </div>
+                    <div class="network-node" style="background: #3b82f6;">
+                        <i class="fas fa-shield-alt" style="font-size: 20px; color: white;"></i>
+                        <span style="display: block; margin-top: 8px; font-size: 12px;">Firewall-02</span>
+                    </div>
+                </div>
+                <div style="width: 2px; height: 40px; background: var(--border-color); margin: 0 auto;"></div>
+                <div style="display: flex; justify-content: center; gap: 30px; margin: 20px 0;">
+                    <div class="network-node" style="background: #10b981;">
+                        <i class="fas fa-network-wired" style="font-size: 18px; color: white;"></i>
+                        <span style="display: block; margin-top: 8px; font-size: 11px;">Core-SW-01</span>
+                    </div>
+                    <div class="network-node" style="background: #10b981;">
+                        <i class="fas fa-network-wired" style="font-size: 18px; color: white;"></i>
+                        <span style="display: block; margin-top: 8px; font-size: 11px;">Core-SW-02</span>
+                    </div>
+                    <div class="network-node" style="background: #f59e0b;">
+                        <i class="fas fa-network-wired" style="font-size: 18px; color: white;"></i>
+                        <span style="display: block; margin-top: 8px; font-size: 11px;">Core-SW-03</span>
+                    </div>
+                </div>
+                <div style="width: 2px; height: 40px; background: var(--border-color); margin: 0 auto;"></div>
+                <div style="display: flex; justify-content: center; gap: 20px; margin-top: 20px;">
+                    <div class="network-node small" style="background: #10b981;">
+                        <i class="fas fa-server" style="font-size: 14px; color: white;"></i>
+                    </div>
+                    <div class="network-node small" style="background: #10b981;">
+                        <i class="fas fa-server" style="font-size: 14px; color: white;"></i>
+                    </div>
+                    <div class="network-node small" style="background: #ef4444;">
+                        <i class="fas fa-server" style="font-size: 14px; color: white;"></i>
+                    </div>
+                    <div class="network-node small" style="background: #10b981;">
+                        <i class="fas fa-server" style="font-size: 14px; color: white;"></i>
+                    </div>
+                    <div class="network-node small" style="background: #10b981;">
+                        <i class="fas fa-database" style="font-size: 14px; color: white;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.network-node {
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.network-node:hover {
+    transform: scale(1.1);
+}
+.network-node.small {
+    width: 50px;
+    height: 50px;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends "layouts/dashboard_layout.html" %}
+
+{% block title %}New Change | LinkedEye-FinSpot{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Create Change Request</h1>
+        <p class="page-subtitle">Submit a new change for approval</p>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <form method="POST" action="{{ url_for('changes.create') }}">
+            <div class="grid grid-cols-2" style="gap: 24px;">
+                <div class="form-group">
+                    <label class="form-label">Title *</label>
+                    <input type="text" name="title" class="form-control" placeholder="Brief description of the change" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Change Type *</label>
+                    <select name="type" class="form-control" required>
+                        <option value="">Select type</option>
+                        <option value="standard">Standard</option>
+                        <option value="normal">Normal</option>
+                        <option value="emergency">Emergency</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Description *</label>
+                <textarea name="description" class="form-control" rows="4" placeholder="Detailed description of the change" required></textarea>
+            </div>
+
+            <div class="grid grid-cols-3" style="gap: 24px;">
+                <div class="form-group">
+                    <label class="form-label">Priority</label>
+                    <select name="priority" class="form-control">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                        <option value="critical">Critical</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Risk Level</label>
+                    <select name="risk_level" class="form-control">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Impact</label>
+                    <select name="impact" class="form-control">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2" style="gap: 24px;">
+                <div class="form-group">
+                    <label class="form-label">Scheduled Start *</label>
+                    <input type="datetime-local" name="scheduled_start" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Scheduled End *</label>
+                    <input type="datetime-local" name="scheduled_end" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Backout Plan *</label>
+                <textarea name="backout_plan" class="form-control" rows="3" placeholder="Steps to rollback if the change fails" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Test Plan</label>
+                <textarea name="test_plan" class="form-control" rows="3" placeholder="How will you verify the change is successful?"></textarea>
+            </div>
+
+            <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px;">
+                <a href="{{ url_for('changes.list') }}" class="btn btn-secondary">Cancel</a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i>
+                    Submit for Approval
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

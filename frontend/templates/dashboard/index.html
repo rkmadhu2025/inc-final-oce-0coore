@@ -1,0 +1,224 @@
+{% extends "layouts/dashboard_layout.html" %}
+
+{% block title %}Dashboard | LinkedEye-FinSpot{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Operations Dashboard</h1>
+        <p class="page-subtitle">Real-time monitoring | Last updated: <span id="last-updated">just now</span></p>
+    </div>
+    <div style="display: flex; gap: 12px;">
+        <button class="btn btn-secondary">
+            <i class="fas fa-download"></i>
+            Export
+        </button>
+        <a href="{{ url_for('incidents.create') }}" class="btn btn-primary">
+            <i class="fas fa-plus"></i>
+            New Incident
+        </a>
+    </div>
+</div>
+
+<!-- Stats Cards -->
+<div class="grid grid-cols-4" style="margin-bottom: 24px;">
+    <div class="stat-card">
+        <div class="stat-icon danger">
+            <i class="fas fa-exclamation-circle"></i>
+        </div>
+        <div class="stat-content">
+            <h3>3</h3>
+            <p>Critical Incidents</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon warning">
+            <i class="fas fa-clock"></i>
+        </div>
+        <div class="stat-content">
+            <h3>23</h3>
+            <p>Open Incidents</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon success">
+            <i class="fas fa-stopwatch"></i>
+        </div>
+        <div class="stat-content">
+            <h3>24m</h3>
+            <p>Avg MTTR</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon info">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="stat-content">
+            <h3>98.7%</h3>
+            <p>SLA Compliance</p>
+        </div>
+    </div>
+</div>
+
+<!-- Filters -->
+<div class="filter-bar">
+    <div class="filter-group">
+        <span class="filter-label">Filter:</span>
+        <select class="filter-select">
+            <option value="">All Status</option>
+            <option value="new">New</option>
+            <option value="in_progress">In Progress</option>
+            <option value="resolved">Resolved</option>
+        </select>
+    </div>
+    <div class="filter-group">
+        <select class="filter-select">
+            <option value="">All Priority</option>
+            <option value="P1">P1 - Critical</option>
+            <option value="P2">P2 - High</option>
+            <option value="P3">P3 - Medium</option>
+            <option value="P4">P4 - Low</option>
+        </select>
+    </div>
+    <div class="filter-group">
+        <select class="filter-select">
+            <option value="">Assigned to Me</option>
+            <option value="all">All Incidents</option>
+            <option value="unassigned">Unassigned</option>
+        </select>
+    </div>
+</div>
+
+<!-- Recent Incidents Table -->
+<div class="card" style="margin-bottom: 24px;">
+    <div class="card-header">
+        <h3 class="card-title">Recent Incidents</h3>
+        <a href="{{ url_for('incidents.list') }}" class="btn btn-secondary btn-sm">View All</a>
+    </div>
+    <div class="card-body" style="padding: 0;">
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Incident #</th>
+                        <th>Title</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Assignee</th>
+                        <th>Age</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><a href="#">INC0012345</a></td>
+                        <td>Database connection timeout on prod server</td>
+                        <td><span class="badge badge-danger"><span class="priority-dot p1"></span>P1</span></td>
+                        <td><span class="badge badge-warning">In Progress</span></td>
+                        <td>John Doe</td>
+                        <td>2h 15m</td>
+                    </tr>
+                    <tr>
+                        <td><a href="#">INC0012344</a></td>
+                        <td>API response time degradation</td>
+                        <td><span class="badge badge-warning"><span class="priority-dot p2"></span>P2</span></td>
+                        <td><span class="badge badge-info">New</span></td>
+                        <td>-</td>
+                        <td>45m</td>
+                    </tr>
+                    <tr>
+                        <td><a href="#">INC0012343</a></td>
+                        <td>SSL certificate expiring soon</td>
+                        <td><span class="badge badge-info"><span class="priority-dot p3"></span>P3</span></td>
+                        <td><span class="badge badge-warning">In Progress</span></td>
+                        <td>Jane Smith</td>
+                        <td>1d 4h</td>
+                    </tr>
+                    <tr>
+                        <td><a href="#">INC0012342</a></td>
+                        <td>User unable to login to portal</td>
+                        <td><span class="badge badge-warning"><span class="priority-dot p2"></span>P2</span></td>
+                        <td><span class="badge badge-success">Resolved</span></td>
+                        <td>Mike Johnson</td>
+                        <td>3h 20m</td>
+                    </tr>
+                    <tr>
+                        <td><a href="#">INC0012341</a></td>
+                        <td>Scheduled maintenance notification</td>
+                        <td><span class="badge badge-secondary"><span class="priority-dot p4"></span>P4</span></td>
+                        <td><span class="badge badge-secondary">Closed</span></td>
+                        <td>Admin Team</td>
+                        <td>2d</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Row -->
+<div class="grid grid-cols-2">
+    <!-- Incident Trend Chart -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Incident Trend (Last 7 Days)</h3>
+        </div>
+        <div class="card-body">
+            <div style="height: 250px;">
+                <canvas id="incidentTrendChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Activity Timeline -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Recent Activity</h3>
+        </div>
+        <div class="card-body">
+            <div class="timeline">
+                <div class="timeline-item danger">
+                    <div class="timeline-time">2 mins ago</div>
+                    <div class="timeline-content">
+                        <strong>Critical alert</strong> triggered for database server
+                    </div>
+                </div>
+                <div class="timeline-item success">
+                    <div class="timeline-time">15 mins ago</div>
+                    <div class="timeline-content">
+                        <strong>INC0012340</strong> resolved by John Doe
+                    </div>
+                </div>
+                <div class="timeline-item warning">
+                    <div class="timeline-time">1 hour ago</div>
+                    <div class="timeline-content">
+                        <strong>CHG0005432</strong> approved by Change Manager
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">2 hours ago</div>
+                    <div class="timeline-content">
+                        New incident <strong>INC0012345</strong> created
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/components/charts.js') }}"></script>
+<script>
+    // Initialize Incident Trend Chart
+    LinkedEyeCharts.createIncidentTrendChart('incidentTrendChart', {
+        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        values: [12, 19, 15, 25, 22, 8, 14]
+    });
+
+    // Update timestamp
+    setInterval(() => {
+        document.getElementById('last-updated').textContent = 'just now';
+    }, 30000);
+</script>
+{% endblock %}

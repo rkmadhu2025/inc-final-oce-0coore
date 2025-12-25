@@ -1,0 +1,231 @@
+{% extends "layouts/dashboard_layout.html" %}
+
+{% block title %}Settings | LinkedEye-FinSpot{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">System Settings</h1>
+        <p class="page-subtitle">Configure system preferences and options</p>
+    </div>
+</div>
+
+<div class="grid grid-cols-4" style="gap: 24px;">
+    <!-- Settings Navigation -->
+    <div class="card">
+        <div class="card-body" style="padding: 0;">
+            <div class="settings-nav">
+                <a href="#general" class="settings-nav-item active">
+                    <i class="fas fa-cog"></i>
+                    General
+                </a>
+                <a href="#notifications" class="settings-nav-item">
+                    <i class="fas fa-bell"></i>
+                    Notifications
+                </a>
+                <a href="#email" class="settings-nav-item">
+                    <i class="fas fa-envelope"></i>
+                    Email
+                </a>
+                <a href="#security" class="settings-nav-item">
+                    <i class="fas fa-shield-alt"></i>
+                    Security
+                </a>
+                <a href="#sla" class="settings-nav-item">
+                    <i class="fas fa-clock"></i>
+                    SLA Settings
+                </a>
+                <a href="#backup" class="settings-nav-item">
+                    <i class="fas fa-database"></i>
+                    Backup
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Content -->
+    <div style="grid-column: span 3;">
+        <!-- General Settings -->
+        <div class="card" style="margin-bottom: 24px;">
+            <div class="card-header">
+                <h3 class="card-title">General Settings</h3>
+            </div>
+            <div class="card-body">
+                <form>
+                    <div class="form-group">
+                        <label class="form-label">Organization Name</label>
+                        <input type="text" class="form-control" value="LinkedEye-FinSpot">
+                    </div>
+                    <div class="grid grid-cols-2" style="gap: 24px;">
+                        <div class="form-group">
+                            <label class="form-label">Default Timezone</label>
+                            <select class="form-control">
+                                <option value="UTC">UTC</option>
+                                <option value="EST" selected>Eastern Time (EST)</option>
+                                <option value="PST">Pacific Time (PST)</option>
+                                <option value="GMT">GMT</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Date Format</label>
+                            <select class="form-control">
+                                <option value="YYYY-MM-DD" selected>YYYY-MM-DD</option>
+                                <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+                                <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Session Timeout (minutes)</label>
+                        <input type="number" class="form-control" value="30" style="width: 150px;">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Notification Settings -->
+        <div class="card" style="margin-bottom: 24px;">
+            <div class="card-header">
+                <h3 class="card-title">Notification Settings</h3>
+            </div>
+            <div class="card-body">
+                <div class="settings-item" style="display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border-color);">
+                    <div>
+                        <h4 style="font-weight: 600; margin-bottom: 4px;">Email Notifications</h4>
+                        <p style="color: var(--text-secondary); font-size: 14px;">Receive email alerts for assigned incidents</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="settings-item" style="display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border-color);">
+                    <div>
+                        <h4 style="font-weight: 600; margin-bottom: 4px;">Push Notifications</h4>
+                        <p style="color: var(--text-secondary); font-size: 14px;">Browser push notifications for urgent alerts</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="settings-item" style="display: flex; justify-content: space-between; align-items: center; padding: 16px 0;">
+                    <div>
+                        <h4 style="font-weight: 600; margin-bottom: 4px;">SLA Breach Alerts</h4>
+                        <p style="color: var(--text-secondary); font-size: 14px;">Alert managers when SLA is about to breach</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLA Settings -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">SLA Configuration</h3>
+            </div>
+            <div class="card-body">
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Priority</th>
+                                <th>Response Time</th>
+                                <th>Resolution Time</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="badge badge-danger">Critical</span></td>
+                                <td>15 minutes</td>
+                                <td>4 hours</td>
+                                <td><button class="btn btn-secondary btn-sm"><i class="fas fa-edit"></i></button></td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-warning">High</span></td>
+                                <td>30 minutes</td>
+                                <td>8 hours</td>
+                                <td><button class="btn btn-secondary btn-sm"><i class="fas fa-edit"></i></button></td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-info">Medium</span></td>
+                                <td>2 hours</td>
+                                <td>24 hours</td>
+                                <td><button class="btn btn-secondary btn-sm"><i class="fas fa-edit"></i></button></td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-secondary">Low</span></td>
+                                <td>8 hours</td>
+                                <td>72 hours</td>
+                                <td><button class="btn btn-secondary btn-sm"><i class="fas fa-edit"></i></button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.settings-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    color: var(--text-primary);
+    text-decoration: none;
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+}
+.settings-nav-item:hover {
+    background: var(--gray-50);
+}
+.settings-nav-item.active {
+    background: var(--gray-50);
+    border-left-color: var(--primary);
+    color: var(--primary);
+}
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 24px;
+}
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background: var(--gray-300);
+    border-radius: 24px;
+    transition: 0.3s;
+}
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+input:checked + .slider {
+    background: var(--primary);
+}
+input:checked + .slider:before {
+    transform: translateX(24px);
+}
+</style>
+{% endblock %}

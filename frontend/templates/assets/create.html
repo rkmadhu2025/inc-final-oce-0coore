@@ -1,0 +1,99 @@
+{% extends "layouts/dashboard_layout.html" %}
+
+{% block title %}Add Asset | LinkedEye-FinSpot{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Add New Asset</h1>
+        <p class="page-subtitle">Register a new IT asset</p>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <form method="POST" action="{{ url_for('assets.create') }}">
+            <div class="grid grid-cols-2" style="gap: 24px;">
+                <div class="form-group">
+                    <label class="form-label">Asset Name *</label>
+                    <input type="text" name="name" class="form-control" placeholder="e.g., PROD-DB-01" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Asset Type *</label>
+                    <select name="type" class="form-control" required>
+                        <option value="">Select type</option>
+                        <option value="server">Server</option>
+                        <option value="network">Network Device</option>
+                        <option value="workstation">Workstation</option>
+                        <option value="storage">Storage</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2" style="gap: 24px;">
+                <div class="form-group">
+                    <label class="form-label">Manufacturer</label>
+                    <input type="text" name="manufacturer" class="form-control" placeholder="e.g., Dell, HP, Cisco">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Model</label>
+                    <input type="text" name="model" class="form-control" placeholder="e.g., PowerEdge R750">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2" style="gap: 24px;">
+                <div class="form-group">
+                    <label class="form-label">Serial Number *</label>
+                    <input type="text" name="serial_number" class="form-control" placeholder="Device serial number" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">IP Address</label>
+                    <input type="text" name="ip_address" class="form-control" placeholder="e.g., 10.0.1.50">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2" style="gap: 24px;">
+                <div class="form-group">
+                    <label class="form-label">Location *</label>
+                    <input type="text" name="location" class="form-control" placeholder="e.g., DC-East Rack 12" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Owner/Team *</label>
+                    <select name="owner" class="form-control" required>
+                        <option value="">Select owner</option>
+                        <option value="infrastructure">Infrastructure Team</option>
+                        <option value="network">Network Team</option>
+                        <option value="security">Security Team</option>
+                        <option value="development">Development Team</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2" style="gap: 24px;">
+                <div class="form-group">
+                    <label class="form-label">Purchase Date</label>
+                    <input type="date" name="purchase_date" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Warranty Expiry</label>
+                    <input type="date" name="warranty_expiry" class="form-control">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Description</label>
+                <textarea name="description" class="form-control" rows="3" placeholder="Additional details about the asset"></textarea>
+            </div>
+
+            <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px;">
+                <a href="{{ url_for('assets.list') }}" class="btn btn-secondary">Cancel</a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-plus"></i>
+                    Add Asset
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

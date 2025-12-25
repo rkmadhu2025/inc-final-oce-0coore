@@ -1,0 +1,17 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}404 - Page Not Found | LinkedEye-FinSpot{% endblock %}
+
+{% block body %}
+<div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #f4f6f9;">
+    <div style="text-align: center; padding: 40px;">
+        <div style="font-size: 120px; font-weight: 700; color: #e5e7eb; line-height: 1;">404</div>
+        <h1 style="font-size: 24px; color: #0f1c3f; margin: 20px 0 10px;">Page Not Found</h1>
+        <p style="color: #6b7785; margin-bottom: 30px;">The page you're looking for doesn't exist or has been moved.</p>
+        <a href="{{ url_for('dashboard.index') }}" class="btn btn-primary">
+            <i class="fas fa-home"></i>
+            Go to Dashboard
+        </a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends "layouts/dashboard_layout.html" %}
+
+{% block title %}Change Calendar | LinkedEye-FinSpot{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Change Calendar</h1>
+        <p class="page-subtitle">View scheduled changes and maintenance windows</p>
+    </div>
+    <div style="display: flex; gap: 12px;">
+        <a href="{{ url_for('changes.list') }}" class="btn btn-secondary">
+            <i class="fas fa-list"></i>
+            List View
+        </a>
+        <a href="{{ url_for('changes.create') }}" class="btn btn-primary">
+            <i class="fas fa-plus"></i>
+            New Change
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <div style="display: flex; align-items: center; gap: 16px;">
+            <button class="btn btn-secondary btn-sm"><i class="fas fa-chevron-left"></i></button>
+            <h3 class="card-title">January 2024</h3>
+            <button class="btn btn-secondary btn-sm"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div style="display: flex; gap: 12px;">
+            <span class="badge badge-secondary"><span class="priority-dot" style="background: #6b7280;"></span> Standard</span>
+            <span class="badge badge-info"><span class="priority-dot" style="background: #3b82f6;"></span> Normal</span>
+            <span class="badge badge-danger"><span class="priority-dot" style="background: #ef4444;"></span> Emergency</span>
+        </div>
+    </div>
+    <div class="card-body">
+        <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; background: var(--border-color);">
+            <!-- Header -->
+            <div style="background: var(--gray-50); padding: 12px; text-align: center; font-weight: 600;">Sun</div>
+            <div style="background: var(--gray-50); padding: 12px; text-align: center; font-weight: 600;">Mon</div>
+            <div style="background: var(--gray-50); padding: 12px; text-align: center; font-weight: 600;">Tue</div>
+            <div style="background: var(--gray-50); padding: 12px; text-align: center; font-weight: 600;">Wed</div>
+            <div style="background: var(--gray-50); padding: 12px; text-align: center; font-weight: 600;">Thu</div>
+            <div style="background: var(--gray-50); padding: 12px; text-align: center; font-weight: 600;">Fri</div>
+            <div style="background: var(--gray-50); padding: 12px; text-align: center; font-weight: 600;">Sat</div>
+
+            <!-- Calendar Days -->
+            {% for i in range(35) %}
+            <div style="background: #fff; padding: 8px; min-height: 100px; {% if i == 14 or i == 17 or i == 19 %}border-left: 3px solid {% if i == 14 %}var(--info){% elif i == 17 %}var(--danger){% else %}var(--success){% endif %};{% endif %}">
+                <div style="font-weight: 600; color: var(--text-secondary);">{{ (i % 31) + 1 }}</div>
+                {% if i == 14 %}
+                <div style="background: rgba(59, 130, 246, 0.1); padding: 4px 6px; border-radius: 4px; font-size: 11px; margin-top: 4px; color: var(--info);">
+                    DB Upgrade 02:00
+                </div>
+                {% elif i == 17 %}
+                <div style="background: rgba(239, 68, 68, 0.1); padding: 4px 6px; border-radius: 4px; font-size: 11px; margin-top: 4px; color: var(--danger);">
+                    Security Patch
+                </div>
+                {% elif i == 19 %}
+                <div style="background: rgba(16, 185, 129, 0.1); padding: 4px 6px; border-radius: 4px; font-size: 11px; margin-top: 4px; color: var(--success);">
+                    Network Update
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

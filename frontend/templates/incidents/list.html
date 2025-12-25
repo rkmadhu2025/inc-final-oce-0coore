@@ -1,0 +1,164 @@
+{% extends "layouts/dashboard_layout.html" %}
+
+{% block title %}Incidents | LinkedEye-FinSpot{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Incident Management</h1>
+        <p class="page-subtitle">Manage and track all incidents</p>
+    </div>
+    <div style="display: flex; gap: 12px;">
+        <button class="btn btn-secondary">
+            <i class="fas fa-download"></i>
+            Export
+        </button>
+        <a href="{{ url_for('incidents.create') }}" class="btn btn-primary">
+            <i class="fas fa-plus"></i>
+            New Incident
+        </a>
+    </div>
+</div>
+
+<!-- Filters -->
+<div class="card" style="margin-bottom: 24px;">
+    <div class="card-body">
+        <div class="filter-bar" style="padding: 0;">
+            <div class="filter-group">
+                <input type="text" class="form-control" placeholder="Search incidents..." style="width: 300px;">
+            </div>
+            <div class="filter-group">
+                <select class="filter-select" name="status">
+                    <option value="">All Status</option>
+                    <option value="new">New</option>
+                    <option value="in_progress">In Progress</option>
+                    <option value="pending">Pending</option>
+                    <option value="resolved">Resolved</option>
+                    <option value="closed">Closed</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <select class="filter-select" name="priority">
+                    <option value="">All Priority</option>
+                    <option value="P1">P1 - Critical</option>
+                    <option value="P2">P2 - High</option>
+                    <option value="P3">P3 - Medium</option>
+                    <option value="P4">P4 - Low</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <select class="filter-select" name="category">
+                    <option value="">All Categories</option>
+                    <option value="network">Network</option>
+                    <option value="database">Database</option>
+                    <option value="application">Application</option>
+                    <option value="security">Security</option>
+                    <option value="hardware">Hardware</option>
+                </select>
+            </div>
+            <button class="btn btn-secondary">
+                <i class="fas fa-filter"></i>
+                Apply Filters
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Incidents Table -->
+<div class="card">
+    <div class="card-body" style="padding: 0;">
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Incident #</th>
+                        <th>Title</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Category</th>
+                        <th>Assigned To</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if incidents %}
+                        {% for incident in incidents %}
+                        <tr>
+                            <td><a href="{{ url_for('incidents.detail', id=incident.id) }}">{{ incident.incident_number }}</a></td>
+                            <td>{{ incident.title }}</td>
+                            <td><span class="badge badge-{{ 'danger' if incident.priority == 'P1' else 'warning' if incident.priority == 'P2' else 'info' if incident.priority == 'P3' else 'secondary' }}">{{ incident.priority }}</span></td>
+                            <td><span class="badge badge-{{ 'info' if incident.status == 'new' else 'warning' if incident.status == 'in_progress' else 'success' if incident.status == 'resolved' else 'secondary' }}">{{ incident.status }}</span></td>
+                            <td>{{ incident.category }}</td>
+                            <td>{{ incident.assigned_to or '-' }}</td>
+                            <td>{{ incident.created_at }}</td>
+                            <td>
+                                <button class="btn btn-secondary btn-sm">
+                                    <i class="fas fa-ellipsis-h"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <!-- Sample Data -->
+                        <tr>
+                            <td><a href="#">INC0012345</a></td>
+                            <td>Database connection timeout on prod server</td>
+                            <td><span class="badge badge-danger">P1</span></td>
+                            <td><span class="badge badge-warning">In Progress</span></td>
+                            <td>Database</td>
+                            <td>John Doe</td>
+                            <td>2024-01-15 10:30</td>
+                            <td>
+                                <button class="btn btn-secondary btn-sm">
+                                    <i class="fas fa-ellipsis-h"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><a href="#">INC0012344</a></td>
+                            <td>API response time degradation</td>
+                            <td><span class="badge badge-warning">P2</span></td>
+                            <td><span class="badge badge-info">New</span></td>
+                            <td>Application</td>
+                            <td>-</td>
+                            <td>2024-01-15 09:45</td>
+                            <td>
+                                <button class="btn btn-secondary btn-sm">
+                                    <i class="fas fa-ellipsis-h"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><a href="#">INC0012343</a></td>
+                            <td>SSL certificate expiring soon</td>
+                            <td><span class="badge badge-info">P3</span></td>
+                            <td><span class="badge badge-warning">In Progress</span></td>
+                            <td>Security</td>
+                            <td>Jane Smith</td>
+                            <td>2024-01-14 14:20</td>
+                            <td>
+                                <button class="btn btn-secondary btn-sm">
+                                    <i class="fas fa-ellipsis-h"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Pagination -->
+<div class="pagination">
+    <div class="pagination-item disabled"><i class="fas fa-chevron-left"></i></div>
+    <div class="pagination-item active">1</div>
+    <div class="pagination-item">2</div>
+    <div class="pagination-item">3</div>
+    <div class="pagination-item">...</div>
+    <div class="pagination-item">10</div>
+    <div class="pagination-item"><i class="fas fa-chevron-right"></i></div>
+</div>
+{% endblock %}

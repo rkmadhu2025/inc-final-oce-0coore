@@ -1,0 +1,19 @@
+{% extends "layouts/base.html" %}
+
+{% block body %}
+<div class="app-wrapper">
+    <!-- Sidebar -->
+    {% include "components/sidebar.html" %}
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        {% include "components/header.html" %}
+
+        <!-- Page Content -->
+        <div class="page-content">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+</div>
+{% endblock %}

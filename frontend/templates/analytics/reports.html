@@ -1,0 +1,174 @@
+{% extends "layouts/dashboard_layout.html" %}
+
+{% block title %}Reports | LinkedEye-FinSpot{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Reports</h1>
+        <p class="page-subtitle">Generate and download reports</p>
+    </div>
+    <button class="btn btn-primary">
+        <i class="fas fa-plus"></i>
+        Create Report
+    </button>
+</div>
+
+<div class="grid grid-cols-3" style="gap: 24px; margin-bottom: 24px;">
+    <!-- Quick Reports -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Quick Reports</h3>
+        </div>
+        <div class="card-body">
+            <div class="list-group">
+                <a href="#" class="list-group-item" style="display: flex; justify-content: space-between; align-items: center;">
+                    <span><i class="fas fa-file-pdf" style="color: #ef4444; margin-right: 8px;"></i> Weekly Incident Summary</span>
+                    <i class="fas fa-download"></i>
+                </a>
+                <a href="#" class="list-group-item" style="display: flex; justify-content: space-between; align-items: center;">
+                    <span><i class="fas fa-file-excel" style="color: #10b981; margin-right: 8px;"></i> Monthly SLA Report</span>
+                    <i class="fas fa-download"></i>
+                </a>
+                <a href="#" class="list-group-item" style="display: flex; justify-content: space-between; align-items: center;">
+                    <span><i class="fas fa-file-pdf" style="color: #ef4444; margin-right: 8px;"></i> Change Success Rate</span>
+                    <i class="fas fa-download"></i>
+                </a>
+                <a href="#" class="list-group-item" style="display: flex; justify-content: space-between; align-items: center;">
+                    <span><i class="fas fa-file-excel" style="color: #10b981; margin-right: 8px;"></i> Asset Inventory</span>
+                    <i class="fas fa-download"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scheduled Reports -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Scheduled Reports</h3>
+        </div>
+        <div class="card-body">
+            <div class="list-group">
+                <div class="list-group-item">
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="font-weight: 600;">Executive Summary</span>
+                        <span class="badge badge-success">Active</span>
+                    </div>
+                    <small style="color: var(--text-secondary);">Every Monday at 8:00 AM</small>
+                </div>
+                <div class="list-group-item">
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="font-weight: 600;">SLA Compliance</span>
+                        <span class="badge badge-success">Active</span>
+                    </div>
+                    <small style="color: var(--text-secondary);">1st of every month</small>
+                </div>
+                <div class="list-group-item">
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="font-weight: 600;">Security Incidents</span>
+                        <span class="badge badge-warning">Paused</span>
+                    </div>
+                    <small style="color: var(--text-secondary);">Daily at 6:00 PM</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Templates -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Templates</h3>
+        </div>
+        <div class="card-body">
+            <div class="list-group">
+                <a href="#" class="list-group-item">
+                    <i class="fas fa-chart-bar" style="margin-right: 8px;"></i>
+                    Incident Analytics
+                </a>
+                <a href="#" class="list-group-item">
+                    <i class="fas fa-exchange-alt" style="margin-right: 8px;"></i>
+                    Change Management
+                </a>
+                <a href="#" class="list-group-item">
+                    <i class="fas fa-server" style="margin-right: 8px;"></i>
+                    Infrastructure Health
+                </a>
+                <a href="#" class="list-group-item">
+                    <i class="fas fa-users" style="margin-right: 8px;"></i>
+                    Team Performance
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Reports -->
+<div class="card">
+    <div class="card-header">
+        <h3 class="card-title">Generated Reports</h3>
+        <div class="filter-group">
+            <select class="filter-select">
+                <option value="">All Types</option>
+                <option value="incident">Incident</option>
+                <option value="change">Change</option>
+                <option value="asset">Asset</option>
+                <option value="sla">SLA</option>
+            </select>
+        </div>
+    </div>
+    <div class="card-body" style="padding: 0;">
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Report Name</th>
+                        <th>Type</th>
+                        <th>Generated By</th>
+                        <th>Date</th>
+                        <th>Size</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><i class="fas fa-file-pdf" style="color: #ef4444; margin-right: 8px;"></i> Weekly_Incident_Report_W03_2024.pdf</td>
+                        <td><span class="badge badge-info">Incident</span></td>
+                        <td>System</td>
+                        <td>2024-01-21 08:00</td>
+                        <td>2.4 MB</td>
+                        <td>
+                            <button class="btn btn-secondary btn-sm"><i class="fas fa-eye"></i></button>
+                            <button class="btn btn-secondary btn-sm"><i class="fas fa-download"></i></button>
+                            <button class="btn btn-danger btn-sm"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><i class="fas fa-file-excel" style="color: #10b981; margin-right: 8px;"></i> Asset_Inventory_Jan2024.xlsx</td>
+                        <td><span class="badge badge-success">Asset</span></td>
+                        <td>John Doe</td>
+                        <td>2024-01-20 14:30</td>
+                        <td>1.8 MB</td>
+                        <td>
+                            <button class="btn btn-secondary btn-sm"><i class="fas fa-eye"></i></button>
+                            <button class="btn btn-secondary btn-sm"><i class="fas fa-download"></i></button>
+                            <button class="btn btn-danger btn-sm"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><i class="fas fa-file-pdf" style="color: #ef4444; margin-right: 8px;"></i> SLA_Compliance_Dec2023.pdf</td>
+                        <td><span class="badge badge-warning">SLA</span></td>
+                        <td>System</td>
+                        <td>2024-01-01 00:05</td>
+                        <td>3.1 MB</td>
+                        <td>
+                            <button class="btn btn-secondary btn-sm"><i class="fas fa-eye"></i></button>
+                            <button class="btn btn-secondary btn-sm"><i class="fas fa-download"></i></button>
+                            <button class="btn btn-danger btn-sm"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,105 @@
+{% extends "layouts/dashboard_layout.html" %}
+
+{% block title %}Problem Detail | LinkedEye-FinSpot{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">PRB0001234</h1>
+        <p class="page-subtitle">Recurring database connection timeouts</p>
+    </div>
+    <div style="display: flex; gap: 12px;">
+        <button class="btn btn-secondary">
+            <i class="fas fa-edit"></i>
+            Edit
+        </button>
+        <button class="btn btn-success">
+            <i class="fas fa-check"></i>
+            Mark Resolved
+        </button>
+    </div>
+</div>
+
+<div class="grid grid-cols-3" style="gap: 24px;">
+    <div class="card" style="grid-column: span 2;">
+        <div class="card-header">
+            <h3 class="card-title">Problem Details</h3>
+            <span class="badge badge-warning">Investigating</span>
+        </div>
+        <div class="card-body">
+            <div class="grid grid-cols-2" style="gap: 20px; margin-bottom: 20px;">
+                <div>
+                    <label style="font-size: 12px; color: var(--text-secondary);">Priority</label>
+                    <p><span class="badge badge-danger">Critical</span></p>
+                </div>
+                <div>
+                    <label style="font-size: 12px; color: var(--text-secondary);">Category</label>
+                    <p>Database</p>
+                </div>
+                <div>
+                    <label style="font-size: 12px; color: var(--text-secondary);">Created Date</label>
+                    <p>2024-01-10 09:30 AM</p>
+                </div>
+                <div>
+                    <label style="font-size: 12px; color: var(--text-secondary);">Last Updated</label>
+                    <p>2024-01-15 02:45 PM</p>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label style="font-size: 12px; color: var(--text-secondary);">Description</label>
+                <p>Multiple incidents reported regarding database connection timeouts affecting the payment processing system. The issue occurs intermittently during peak hours and affects approximately 15% of transactions.</p>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label style="font-size: 12px; color: var(--text-secondary);">Root Cause Analysis</label>
+                <p>Investigation in progress. Initial analysis suggests connection pool exhaustion due to long-running queries and inadequate timeout settings.</p>
+            </div>
+
+            <div>
+                <label style="font-size: 12px; color: var(--text-secondary);">Workaround</label>
+                <p>Temporary workaround: Increase connection pool size from 100 to 200 and reduce query timeout from 30s to 15s.</p>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <div class="card" style="margin-bottom: 24px;">
+            <div class="card-header">
+                <h3 class="card-title">Assigned To</h3>
+            </div>
+            <div class="card-body">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div class="user-avatar">JD</div>
+                    <div>
+                        <div style="font-weight: 600;">John Doe</div>
+                        <div style="font-size: 12px; color: var(--text-secondary);">Senior DBA</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Related Incidents (12)</h3>
+            </div>
+            <div class="card-body" style="padding: 0;">
+                <div class="list-group">
+                    <a href="#" class="list-group-item">
+                        <span class="badge badge-danger">Critical</span>
+                        INC0012345 - Payment timeout
+                    </a>
+                    <a href="#" class="list-group-item">
+                        <span class="badge badge-warning">High</span>
+                        INC0012344 - DB connection failed
+                    </a>
+                    <a href="#" class="list-group-item">
+                        <span class="badge badge-warning">High</span>
+                        INC0012343 - Transaction rollback
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

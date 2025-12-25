@@ -1,0 +1,133 @@
+{% extends "layouts/dashboard_layout.html" %}
+
+{% block title %}Assets | LinkedEye-FinSpot{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Asset Management</h1>
+        <p class="page-subtitle">Manage and track IT assets</p>
+    </div>
+    <a href="{{ url_for('assets.create') }}" class="btn btn-primary">
+        <i class="fas fa-plus"></i>
+        Add Asset
+    </a>
+</div>
+
+<!-- Stats Cards -->
+<div class="grid grid-cols-4" style="margin-bottom: 24px;">
+    <div class="stat-card">
+        <div class="stat-icon info">
+            <i class="fas fa-server"></i>
+        </div>
+        <div class="stat-content">
+            <h3>156</h3>
+            <p>Servers</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon success">
+            <i class="fas fa-network-wired"></i>
+        </div>
+        <div class="stat-content">
+            <h3>89</h3>
+            <p>Network Devices</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon warning">
+            <i class="fas fa-desktop"></i>
+        </div>
+        <div class="stat-content">
+            <h3>342</h3>
+            <p>Workstations</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon danger">
+            <i class="fas fa-exclamation-circle"></i>
+        </div>
+        <div class="stat-content">
+            <h3>12</h3>
+            <p>End of Life</p>
+        </div>
+    </div>
+</div>
+
+<!-- Assets Table -->
+<div class="card">
+    <div class="card-header">
+        <h3 class="card-title">All Assets</h3>
+        <div class="filter-group">
+            <select class="filter-select">
+                <option value="">All Types</option>
+                <option value="server">Server</option>
+                <option value="network">Network Device</option>
+                <option value="workstation">Workstation</option>
+                <option value="storage">Storage</option>
+            </select>
+            <select class="filter-select">
+                <option value="">All Status</option>
+                <option value="active">Active</option>
+                <option value="maintenance">Maintenance</option>
+                <option value="retired">Retired</option>
+            </select>
+        </div>
+    </div>
+    <div class="card-body" style="padding: 0;">
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Asset ID</th>
+                        <th>Name</th>
+                        <th>Type</th>
+                        <th>Status</th>
+                        <th>Location</th>
+                        <th>Owner</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><a href="#">AST0001234</a></td>
+                        <td>PROD-DB-01</td>
+                        <td><span class="badge badge-info">Server</span></td>
+                        <td><span class="badge badge-success">Active</span></td>
+                        <td>DC-East Rack 12</td>
+                        <td>Infrastructure Team</td>
+                        <td>
+                            <button class="btn btn-secondary btn-sm"><i class="fas fa-eye"></i></button>
+                            <button class="btn btn-secondary btn-sm"><i class="fas fa-edit"></i></button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><a href="#">AST0001235</a></td>
+                        <td>CORE-SW-01</td>
+                        <td><span class="badge badge-success">Network Device</span></td>
+                        <td><span class="badge badge-success">Active</span></td>
+                        <td>DC-East Rack 01</td>
+                        <td>Network Team</td>
+                        <td>
+                            <button class="btn btn-secondary btn-sm"><i class="fas fa-eye"></i></button>
+                            <button class="btn btn-secondary btn-sm"><i class="fas fa-edit"></i></button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><a href="#">AST0001236</a></td>
+                        <td>DEV-WS-042</td>
+                        <td><span class="badge badge-warning">Workstation</span></td>
+                        <td><span class="badge badge-warning">Maintenance</span></td>
+                        <td>Building A Floor 3</td>
+                        <td>John Doe</td>
+                        <td>
+                            <button class="btn btn-secondary btn-sm"><i class="fas fa-eye"></i></button>
+                            <button class="btn btn-secondary btn-sm"><i class="fas fa-edit"></i></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

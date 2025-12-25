@@ -1,0 +1,221 @@
+{% extends "layouts/dashboard_layout.html" %}
+
+{% block title %}Integration Detail | LinkedEye-FinSpot{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Slack Integration</h1>
+        <p class="page-subtitle">Configure Slack notifications and channels</p>
+    </div>
+    <div style="display: flex; gap: 12px;">
+        <button class="btn btn-secondary">
+            <i class="fas fa-sync-alt"></i>
+            Test Connection
+        </button>
+        <button class="btn btn-danger">
+            <i class="fas fa-unlink"></i>
+            Disconnect
+        </button>
+    </div>
+</div>
+
+<div class="grid grid-cols-3" style="gap: 24px;">
+    <div style="grid-column: span 2;">
+        <!-- Connection Status -->
+        <div class="card" style="margin-bottom: 24px;">
+            <div class="card-header">
+                <h3 class="card-title">Connection Status</h3>
+                <span class="badge badge-success">Connected</span>
+            </div>
+            <div class="card-body">
+                <div class="grid grid-cols-2" style="gap: 20px;">
+                    <div>
+                        <label style="font-size: 12px; color: var(--text-secondary);">Workspace</label>
+                        <p>LinkedEye Team</p>
+                    </div>
+                    <div>
+                        <label style="font-size: 12px; color: var(--text-secondary);">Connected Since</label>
+                        <p>January 10, 2024</p>
+                    </div>
+                    <div>
+                        <label style="font-size: 12px; color: var(--text-secondary);">Last Sync</label>
+                        <p>2 minutes ago</p>
+                    </div>
+                    <div>
+                        <label style="font-size: 12px; color: var(--text-secondary);">Messages Sent</label>
+                        <p>1,247 this month</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notification Settings -->
+        <div class="card" style="margin-bottom: 24px;">
+            <div class="card-header">
+                <h3 class="card-title">Notification Settings</h3>
+            </div>
+            <div class="card-body">
+                <form>
+                    <div class="form-group">
+                        <label class="form-label">Default Channel</label>
+                        <select class="form-control">
+                            <option value="#incidents" selected>#incidents</option>
+                            <option value="#ops-alerts">#ops-alerts</option>
+                            <option value="#it-support">#it-support</option>
+                        </select>
+                    </div>
+
+                    <h4 style="font-weight: 600; margin: 24px 0 16px;">Incident Notifications</h4>
+                    <div class="grid grid-cols-2" style="gap: 16px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--gray-50); border-radius: 8px;">
+                            <span>Critical Incidents</span>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--gray-50); border-radius: 8px;">
+                            <span>High Priority</span>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--gray-50); border-radius: 8px;">
+                            <span>Medium Priority</span>
+                            <label class="switch">
+                                <input type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--gray-50); border-radius: 8px;">
+                            <span>Low Priority</span>
+                            <label class="switch">
+                                <input type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <h4 style="font-weight: 600; margin: 24px 0 16px;">Change Notifications</h4>
+                    <div class="grid grid-cols-2" style="gap: 16px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--gray-50); border-radius: 8px;">
+                            <span>Emergency Changes</span>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--gray-50); border-radius: 8px;">
+                            <span>Approved Changes</span>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 24px;">
+                        <button type="submit" class="btn btn-primary">Save Settings</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <!-- Channel Mappings -->
+        <div class="card" style="margin-bottom: 24px;">
+            <div class="card-header">
+                <h3 class="card-title">Channel Mappings</h3>
+            </div>
+            <div class="card-body" style="padding: 0;">
+                <div class="list-group">
+                    <div class="list-group-item" style="display: flex; justify-content: space-between;">
+                        <span>Critical</span>
+                        <span style="color: var(--text-secondary);">#incidents-critical</span>
+                    </div>
+                    <div class="list-group-item" style="display: flex; justify-content: space-between;">
+                        <span>Changes</span>
+                        <span style="color: var(--text-secondary);">#change-management</span>
+                    </div>
+                    <div class="list-group-item" style="display: flex; justify-content: space-between;">
+                        <span>Network</span>
+                        <span style="color: var(--text-secondary);">#network-ops</span>
+                    </div>
+                    <div class="list-group-item" style="display: flex; justify-content: space-between;">
+                        <span>Security</span>
+                        <span style="color: var(--text-secondary);">#security-alerts</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Recent Activity</h3>
+            </div>
+            <div class="card-body" style="padding: 0;">
+                <div class="list-group">
+                    <div class="list-group-item">
+                        <span class="badge badge-success">Sent</span>
+                        INC0012345 notification
+                        <small style="display: block; color: var(--text-secondary);">2 min ago</small>
+                    </div>
+                    <div class="list-group-item">
+                        <span class="badge badge-success">Sent</span>
+                        CHG0005432 approved
+                        <small style="display: block; color: var(--text-secondary);">15 min ago</small>
+                    </div>
+                    <div class="list-group-item">
+                        <span class="badge badge-danger">Failed</span>
+                        Rate limit exceeded
+                        <small style="display: block; color: var(--text-secondary);">1 hour ago</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 24px;
+}
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background: var(--gray-300);
+    border-radius: 24px;
+    transition: 0.3s;
+}
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+input:checked + .slider {
+    background: var(--primary);
+}
+input:checked + .slider:before {
+    transform: translateX(24px);
+}
+</style>
+{% endblock %}

@@ -1,0 +1,162 @@
+{% extends "layouts/dashboard_layout.html" %}
+
+{% block title %}Groups | LinkedEye-FinSpot{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Group Management</h1>
+        <p class="page-subtitle">Manage teams and assignment groups</p>
+    </div>
+    <button class="btn btn-primary">
+        <i class="fas fa-plus"></i>
+        Create Group
+    </button>
+</div>
+
+<div class="grid grid-cols-3" style="gap: 24px;">
+    <!-- IT Operations -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">IT Operations</h3>
+            <span class="badge badge-success">12 members</span>
+        </div>
+        <div class="card-body">
+            <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 16px;">
+                Primary support team for all IT infrastructure incidents
+            </p>
+            <div style="margin-bottom: 16px;">
+                <label style="font-size: 12px; color: var(--text-secondary);">Manager</label>
+                <div style="display: flex; align-items: center; gap: 8px; margin-top: 4px;">
+                    <div class="user-avatar" style="width: 28px; height: 28px; font-size: 11px;">JD</div>
+                    <span>John Doe</span>
+                </div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+                <button class="btn btn-secondary btn-sm"><i class="fas fa-users"></i> Members</button>
+                <button class="btn btn-secondary btn-sm"><i class="fas fa-edit"></i> Edit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Network Team -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Network Team</h3>
+            <span class="badge badge-info">8 members</span>
+        </div>
+        <div class="card-body">
+            <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 16px;">
+                Responsible for network infrastructure and connectivity
+            </p>
+            <div style="margin-bottom: 16px;">
+                <label style="font-size: 12px; color: var(--text-secondary);">Manager</label>
+                <div style="display: flex; align-items: center; gap: 8px; margin-top: 4px;">
+                    <div class="user-avatar" style="width: 28px; height: 28px; font-size: 11px;">JS</div>
+                    <span>Jane Smith</span>
+                </div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+                <button class="btn btn-secondary btn-sm"><i class="fas fa-users"></i> Members</button>
+                <button class="btn btn-secondary btn-sm"><i class="fas fa-edit"></i> Edit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Database Team -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Database Team</h3>
+            <span class="badge badge-warning">5 members</span>
+        </div>
+        <div class="card-body">
+            <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 16px;">
+                Database administration and performance optimization
+            </p>
+            <div style="margin-bottom: 16px;">
+                <label style="font-size: 12px; color: var(--text-secondary);">Manager</label>
+                <div style="display: flex; align-items: center; gap: 8px; margin-top: 4px;">
+                    <div class="user-avatar" style="width: 28px; height: 28px; font-size: 11px;">MJ</div>
+                    <span>Mike Johnson</span>
+                </div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+                <button class="btn btn-secondary btn-sm"><i class="fas fa-users"></i> Members</button>
+                <button class="btn btn-secondary btn-sm"><i class="fas fa-edit"></i> Edit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Security Team -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Security Team</h3>
+            <span class="badge badge-danger">6 members</span>
+        </div>
+        <div class="card-body">
+            <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 16px;">
+                Information security and incident response
+            </p>
+            <div style="margin-bottom: 16px;">
+                <label style="font-size: 12px; color: var(--text-secondary);">Manager</label>
+                <div style="display: flex; align-items: center; gap: 8px; margin-top: 4px;">
+                    <div class="user-avatar" style="width: 28px; height: 28px; font-size: 11px;">AB</div>
+                    <span>Alex Brown</span>
+                </div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+                <button class="btn btn-secondary btn-sm"><i class="fas fa-users"></i> Members</button>
+                <button class="btn btn-secondary btn-sm"><i class="fas fa-edit"></i> Edit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Support -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Application Support</h3>
+            <span class="badge badge-info">10 members</span>
+        </div>
+        <div class="card-body">
+            <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 16px;">
+                Application-level support and troubleshooting
+            </p>
+            <div style="margin-bottom: 16px;">
+                <label style="font-size: 12px; color: var(--text-secondary);">Manager</label>
+                <div style="display: flex; align-items: center; gap: 8px; margin-top: 4px;">
+                    <div class="user-avatar" style="width: 28px; height: 28px; font-size: 11px;">CL</div>
+                    <span>Chris Lee</span>
+                </div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+                <button class="btn btn-secondary btn-sm"><i class="fas fa-users"></i> Members</button>
+                <button class="btn btn-secondary btn-sm"><i class="fas fa-edit"></i> Edit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CAB Board -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">CAB Board</h3>
+            <span class="badge badge-secondary">4 members</span>
+        </div>
+        <div class="card-body">
+            <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 16px;">
+                Change Advisory Board for change approvals
+            </p>
+            <div style="margin-bottom: 16px;">
+                <label style="font-size: 12px; color: var(--text-secondary);">Manager</label>
+                <div style="display: flex; align-items: center; gap: 8px; margin-top: 4px;">
+                    <div class="user-avatar" style="width: 28px; height: 28px; font-size: 11px;">DM</div>
+                    <span>David Miller</span>
+                </div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+                <button class="btn btn-secondary btn-sm"><i class="fas fa-users"></i> Members</button>
+                <button class="btn btn-secondary btn-sm"><i class="fas fa-edit"></i> Edit</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

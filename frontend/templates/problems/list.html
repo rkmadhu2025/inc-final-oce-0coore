@@ -1,0 +1,118 @@
+{% extends "layouts/dashboard_layout.html" %}
+
+{% block title %}Problems | LinkedEye-FinSpot{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Problem Management</h1>
+        <p class="page-subtitle">Identify and manage root causes of incidents</p>
+    </div>
+    <a href="{{ url_for('problems.create') }}" class="btn btn-primary">
+        <i class="fas fa-plus"></i>
+        New Problem
+    </a>
+</div>
+
+<!-- Stats Cards -->
+<div class="grid grid-cols-4" style="margin-bottom: 24px;">
+    <div class="stat-card">
+        <div class="stat-icon warning">
+            <i class="fas fa-search"></i>
+        </div>
+        <div class="stat-content">
+            <h3>8</h3>
+            <p>Under Investigation</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon info">
+            <i class="fas fa-lightbulb"></i>
+        </div>
+        <div class="stat-content">
+            <h3>5</h3>
+            <p>Root Cause Identified</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon success">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="stat-content">
+            <h3>23</h3>
+            <p>Resolved</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon danger">
+            <i class="fas fa-link"></i>
+        </div>
+        <div class="stat-content">
+            <h3>47</h3>
+            <p>Related Incidents</p>
+        </div>
+    </div>
+</div>
+
+<!-- Problems Table -->
+<div class="card">
+    <div class="card-header">
+        <h3 class="card-title">All Problems</h3>
+        <div class="filter-group">
+            <select class="filter-select">
+                <option value="">All Status</option>
+                <option value="new">New</option>
+                <option value="investigating">Investigating</option>
+                <option value="root_cause_identified">Root Cause Identified</option>
+                <option value="resolved">Resolved</option>
+            </select>
+        </div>
+    </div>
+    <div class="card-body" style="padding: 0;">
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Problem #</th>
+                        <th>Title</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Related Incidents</th>
+                        <th>Assigned To</th>
+                        <th>Created</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><a href="#">PRB0001234</a></td>
+                        <td>Recurring database connection timeouts</td>
+                        <td><span class="badge badge-danger">Critical</span></td>
+                        <td><span class="badge badge-warning">Investigating</span></td>
+                        <td>12</td>
+                        <td>John Doe</td>
+                        <td>2024-01-10</td>
+                    </tr>
+                    <tr>
+                        <td><a href="#">PRB0001233</a></td>
+                        <td>Memory leaks in payment service</td>
+                        <td><span class="badge badge-warning">High</span></td>
+                        <td><span class="badge badge-info">Root Cause Identified</span></td>
+                        <td>8</td>
+                        <td>Jane Smith</td>
+                        <td>2024-01-08</td>
+                    </tr>
+                    <tr>
+                        <td><a href="#">PRB0001232</a></td>
+                        <td>SSL certificate renewal failures</td>
+                        <td><span class="badge badge-info">Medium</span></td>
+                        <td><span class="badge badge-success">Resolved</span></td>
+                        <td>3</td>
+                        <td>Mike Johnson</td>
+                        <td>2024-01-05</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
