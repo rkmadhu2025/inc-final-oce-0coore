@@ -1,0 +1,168 @@
+# ============================================
+# LinkedEye-FinSpot - Kubernetes Namespace
+# Enterprise ITSM & Incident Management Platform
+# ============================================
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: linkedeye-finspot
+  labels:
+    app.kubernetes.io/name: linkedeye-finspot
+    app.kubernetes.io/instance: production
+    app.kubernetes.io/version: "1.0.0"
+    app.kubernetes.io/component: platform
+    app.kubernetes.io/part-of: linkedeye
+    app.kubernetes.io/managed-by: kubectl
+    environment: production
+    team: devops
+  annotations:
+    description: "LinkedEye-FinSpot Enterprise Incident Management Platform"
+    owner: "devops-team@finspot.in"
+
+---
+# ResourceQuota for namespace
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: linkedeye-quota
+  namespace: linkedeye-finspot
+  labels:
+    app.kubernetes.io/name: linkedeye-finspot
+spec:
+  hard:
+    requests.cpu: "8"
+    requests.memory: "16Gi"
+    limits.cpu: "16"
+    limits.memory: "32Gi"
+    pods: "50"
+    services: "20"
+    secrets: "50"
+    configmaps: "50"
+    persistentvolumeclaims: "20"
+
+---
+# LimitRange for default resource constraints
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: linkedeye-limits
+  namespace: linkedeye-finspot
+  labels:
+    app.kubernetes.io/name: linkedeye-finspot
+spec:
+  limits:
+    - type: Container
+      default:
+        cpu: "500m"
+        memory: "512Mi"
+      defaultRequest:
+        cpu: "100m"
+        memory: "128Mi"
+      max:
+        cpu: "2"
+        memory: "4Gi"
+      min:
+        cpu: "50m"
+        memory: "64Mi"
+    - type: Pod
+      max:
+        cpu: "4"
+        memory: "8Gi"
+
+---
+# NetworkPolicy - Default deny all ingress
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-ingress
+  namespace: linkedeye-finspot
+  labels:
+    app.kubernetes.io/name: linkedeye-finspot
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+
+---
+# NetworkPolicy - Allow ingress from nginx-ingress
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-ingress-controller
+  namespace: linkedeye-finspot
+  labels:
+    app.kubernetes.io/name: linkedeye-finspot
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/part-of: linkedeye
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: ingress-nginx
+      ports:
+        - protocol: TCP
+          port: 5000
+        - protocol: TCP
+          port: 8000
+
+---
+# NetworkPolicy - Allow frontend to backend communication
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-frontend-to-backend
+  namespace: linkedeye-finspot
+  labels:
+    app.kubernetes.io/name: linkedeye-finspot
+spec:
+  podSelector:
+    matchLabels:
+      app: linkedeye-backend
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: linkedeye-frontend
+      ports:
+        - protocol: TCP
+          port: 5000
+
+---
+# NetworkPolicy - Allow backend to PostgreSQL
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-backend-to-database
+  namespace: linkedeye-finspot
+  labels:
+    app.kubernetes.io/name: linkedeye-finspot
+spec:
+  podSelector:
+    matchLabels:
+      app: linkedeye-backend
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: postgresql-leadmin
+      ports:
+        - protocol: TCP
+          port: 5432
+    # Allow DNS resolution
+    - to:
+        - namespaceSelector: {}
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - protocol: UDP
+          port: 53

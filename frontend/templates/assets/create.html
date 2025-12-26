@@ -15,12 +15,12 @@
         <form method="POST" action="{{ url_for('assets.create') }}">
             <div class="grid grid-cols-2" style="gap: 24px;">
                 <div class="form-group">
-                    <label class="form-label">Asset Name *</label>
-                    <input type="text" name="name" class="form-control" placeholder="e.g., PROD-DB-01" required>
+                    <label for="asset_name" class="form-label">Asset Name *</label>
+                    <input type="text" id="asset_name" name="name" class="form-control" placeholder="e.g., PROD-DB-01" required>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Asset Type *</label>
-                    <select name="type" class="form-control" required>
+                    <label for="asset_type" class="form-label">Asset Type *</label>
+                    <select id="asset_type" name="type" class="form-control" required>
                         <option value="">Select type</option>
                         <option value="server">Server</option>
                         <option value="network">Network Device</option>
@@ -33,34 +33,34 @@
 
             <div class="grid grid-cols-2" style="gap: 24px;">
                 <div class="form-group">
-                    <label class="form-label">Manufacturer</label>
-                    <input type="text" name="manufacturer" class="form-control" placeholder="e.g., Dell, HP, Cisco">
+                    <label for="asset_manufacturer" class="form-label">Manufacturer</label>
+                    <input type="text" id="asset_manufacturer" name="manufacturer" class="form-control" placeholder="e.g., Dell, HP, Cisco">
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Model</label>
-                    <input type="text" name="model" class="form-control" placeholder="e.g., PowerEdge R750">
-                </div>
-            </div>
-
-            <div class="grid grid-cols-2" style="gap: 24px;">
-                <div class="form-group">
-                    <label class="form-label">Serial Number *</label>
-                    <input type="text" name="serial_number" class="form-control" placeholder="Device serial number" required>
-                </div>
-                <div class="form-group">
-                    <label class="form-label">IP Address</label>
-                    <input type="text" name="ip_address" class="form-control" placeholder="e.g., 10.0.1.50">
+                    <label for="asset_model" class="form-label">Model</label>
+                    <input type="text" id="asset_model" name="model" class="form-control" placeholder="e.g., PowerEdge R750">
                 </div>
             </div>
 
             <div class="grid grid-cols-2" style="gap: 24px;">
                 <div class="form-group">
-                    <label class="form-label">Location *</label>
-                    <input type="text" name="location" class="form-control" placeholder="e.g., DC-East Rack 12" required>
+                    <label for="asset_serial_number" class="form-label">Serial Number *</label>
+                    <input type="text" id="asset_serial_number" name="serial_number" class="form-control" placeholder="Device serial number" required>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Owner/Team *</label>
-                    <select name="owner" class="form-control" required>
+                    <label for="asset_ip_address" class="form-label">IP Address</label>
+                    <input type="text" id="asset_ip_address" name="ip_address" class="form-control" placeholder="e.g., 10.0.1.50">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2" style="gap: 24px;">
+                <div class="form-group">
+                    <label for="asset_location" class="form-label">Location *</label>
+                    <input type="text" id="asset_location" name="location" class="form-control" placeholder="e.g., DC-East Rack 12" required>
+                </div>
+                <div class="form-group">
+                    <label for="asset_owner" class="form-label">Owner/Team *</label>
+                    <select id="asset_owner" name="owner" class="form-control" required>
                         <option value="">Select owner</option>
                         <option value="infrastructure">Infrastructure Team</option>
                         <option value="network">Network Team</option>
@@ -72,18 +72,18 @@
 
             <div class="grid grid-cols-2" style="gap: 24px;">
                 <div class="form-group">
-                    <label class="form-label">Purchase Date</label>
-                    <input type="date" name="purchase_date" class="form-control">
+                    <label for="asset_purchase_date" class="form-label">Purchase Date</label>
+                    <input type="date" id="asset_purchase_date" name="purchase_date" class="form-control">
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Warranty Expiry</label>
-                    <input type="date" name="warranty_expiry" class="form-control">
+                    <label for="asset_warranty_expiry" class="form-label">Warranty Expiry</label>
+                    <input type="date" id="asset_warranty_expiry" name="warranty_expiry" class="form-control">
                 </div>
             </div>
 
             <div class="form-group">
-                <label class="form-label">Description</label>
-                <textarea name="description" class="form-control" rows="3" placeholder="Additional details about the asset"></textarea>
+                <label for="asset_description" class="form-label">Description</label>
+                <textarea id="asset_description" name="description" class="form-control" rows="3" placeholder="Additional details about the asset"></textarea>
             </div>
 
             <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px;">

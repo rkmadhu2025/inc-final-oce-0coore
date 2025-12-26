@@ -1,0 +1,298 @@
+# ============================================
+# LinkedEye-FinSpot Backend Deployment
+# Enterprise ITSM & Incident Management Platform
+# Node.js Express REST API
+# ============================================
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: linkedeye-backend
+  namespace: linkedeye-finspot
+  labels:
+    app: linkedeye-backend
+    app.kubernetes.io/name: linkedeye-backend
+    app.kubernetes.io/instance: production
+    app.kubernetes.io/version: "1.0.0"
+    app.kubernetes.io/component: api
+    app.kubernetes.io/part-of: linkedeye
+    tier: backend
+  annotations:
+    description: "LinkedEye-FinSpot Backend API Service"
+spec:
+  replicas: 2
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      app: linkedeye-backend
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: linkedeye-backend
+        app.kubernetes.io/name: linkedeye-backend
+        app.kubernetes.io/component: api
+        app.kubernetes.io/part-of: linkedeye
+        tier: backend
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "5000"
+        prometheus.io/path: "/metrics"
+    spec:
+      serviceAccountName: default
+      terminationGracePeriodSeconds: 30
+      imagePullSecrets:
+        - name: gitlab-registry-secret
+
+      # Security context for pod
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001
+        runAsGroup: 1001
+        fsGroup: 1001
+
+      # Init container to wait for database
+      initContainers:
+        - name: wait-for-db
+          image: postgres:16-alpine
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              echo "Waiting for PostgreSQL to be ready..."
+              MAX_RETRIES=30
+              RETRY_COUNT=0
+              while [ $RETRY_COUNT -lt $MAX_RETRIES ]; do
+                if pg_isready -h $DB_HOST -p $DB_PORT -U $DB_USER; then
+                  echo "PostgreSQL is ready!"
+                  exit 0
+                fi
+                RETRY_COUNT=$((RETRY_COUNT + 1))
+                echo "Waiting... attempt $RETRY_COUNT/$MAX_RETRIES"
+                sleep 5
+              done
+              echo "ERROR: PostgreSQL not ready"
+              exit 1
+          env:
+            - name: DB_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: linkedeye-secrets
+                  key: DB_HOST
+            - name: DB_PORT
+              valueFrom:
+                secretKeyRef:
+                  name: linkedeye-secrets
+                  key: DB_PORT
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: linkedeye-secrets
+                  key: DB_USER
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "50m"
+            limits:
+              memory: "128Mi"
+              cpu: "100m"
+
+      containers:
+        - name: backend
+          image: registry.gitlab.com/finspot-le-dev/fs-le-dev-finspot-incident-tool/backend:latest
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 5000
+              protocol: TCP
+
+          # Environment from ConfigMaps and Secrets
+          envFrom:
+            - configMapRef:
+                name: linkedeye-backend-config
+            - secretRef:
+                name: linkedeye-secrets
+
+          # Additional environment variables
+          env:
+            - name: NODE_ENV
+              value: "production"
+            - name: PORT
+              value: "5000"
+
+          # Resource constraints
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "200m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+
+          # Security context for container
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
+            capabilities:
+              drop:
+                - ALL
+
+          # Liveness probe
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+              scheme: HTTP
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 10
+            successThreshold: 1
+            failureThreshold: 3
+
+          # Readiness probe
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+              scheme: HTTP
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 5
+            successThreshold: 1
+            failureThreshold: 3
+
+          # Startup probe for slow starts
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 5000
+              scheme: HTTP
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 5
+            successThreshold: 1
+            failureThreshold: 30
+
+          # Volume mounts
+          volumeMounts:
+            - name: logs
+              mountPath: /app/logs
+            - name: tmp
+              mountPath: /tmp
+
+      # Volumes
+      volumes:
+        - name: logs
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}
+
+      # Pod scheduling
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                labelSelector:
+                  matchLabels:
+                    app: linkedeye-backend
+                topologyKey: kubernetes.io/hostname
+
+      # Topology spread for better distribution
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: linkedeye-backend
+
+---
+# Backend Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: linkedeye-backend-service
+  namespace: linkedeye-finspot
+  labels:
+    app: linkedeye-backend
+    app.kubernetes.io/name: linkedeye-backend
+    app.kubernetes.io/component: api
+    app.kubernetes.io/part-of: linkedeye
+  annotations:
+    description: "LinkedEye-FinSpot Backend API Service"
+spec:
+  type: ClusterIP
+  selector:
+    app: linkedeye-backend
+  ports:
+    - name: http
+      port: 5000
+      targetPort: 5000
+      protocol: TCP
+  sessionAffinity: None
+
+---
+# Backend HorizontalPodAutoscaler
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: linkedeye-backend-hpa
+  namespace: linkedeye-finspot
+  labels:
+    app: linkedeye-backend
+    app.kubernetes.io/name: linkedeye-backend
+    app.kubernetes.io/part-of: linkedeye
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: linkedeye-backend
+  minReplicas: 2
+  maxReplicas: 5
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+    - type: Resource
+      resource:
+        name: memory
+        target:
+          type: Utilization
+          averageUtilization: 80
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 300
+      policies:
+        - type: Pods
+          value: 1
+          periodSeconds: 60
+    scaleUp:
+      stabilizationWindowSeconds: 60
+      policies:
+        - type: Pods
+          value: 2
+          periodSeconds: 60
+
+---
+# PodDisruptionBudget for high availability
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: linkedeye-backend-pdb
+  namespace: linkedeye-finspot
+  labels:
+    app: linkedeye-backend
+    app.kubernetes.io/name: linkedeye-backend
+    app.kubernetes.io/part-of: linkedeye
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: linkedeye-backend

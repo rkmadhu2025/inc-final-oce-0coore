@@ -15,12 +15,12 @@
         <form method="POST" action="{{ url_for('changes.create') }}">
             <div class="grid grid-cols-2" style="gap: 24px;">
                 <div class="form-group">
-                    <label class="form-label">Title *</label>
-                    <input type="text" name="title" class="form-control" placeholder="Brief description of the change" required>
+                    <label for="change_title" class="form-label">Title *</label>
+                    <input type="text" id="change_title" name="title" class="form-control" placeholder="Brief description of the change" required>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Change Type *</label>
-                    <select name="type" class="form-control" required>
+                    <label for="change_type" class="form-label">Change Type *</label>
+                    <select id="change_type" name="type" class="form-control" required>
                         <option value="">Select type</option>
                         <option value="standard">Standard</option>
                         <option value="normal">Normal</option>
@@ -30,14 +30,14 @@
             </div>
 
             <div class="form-group">
-                <label class="form-label">Description *</label>
-                <textarea name="description" class="form-control" rows="4" placeholder="Detailed description of the change" required></textarea>
+                <label for="change_description" class="form-label">Description *</label>
+                <textarea id="change_description" name="description" class="form-control" rows="4" placeholder="Detailed description of the change" required></textarea>
             </div>
 
             <div class="grid grid-cols-3" style="gap: 24px;">
                 <div class="form-group">
-                    <label class="form-label">Priority</label>
-                    <select name="priority" class="form-control">
+                    <label for="change_priority" class="form-label">Priority</label>
+                    <select id="change_priority" name="priority" class="form-control">
                         <option value="low">Low</option>
                         <option value="medium" selected>Medium</option>
                         <option value="high">High</option>
@@ -45,16 +45,16 @@
                     </select>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Risk Level</label>
-                    <select name="risk_level" class="form-control">
+                    <label for="change_risk_level" class="form-label">Risk Level</label>
+                    <select id="change_risk_level" name="risk_level" class="form-control">
                         <option value="low">Low</option>
                         <option value="medium" selected>Medium</option>
                         <option value="high">High</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Impact</label>
-                    <select name="impact" class="form-control">
+                    <label for="change_impact" class="form-label">Impact</label>
+                    <select id="change_impact" name="impact" class="form-control">
                         <option value="low">Low</option>
                         <option value="medium" selected>Medium</option>
                         <option value="high">High</option>
@@ -64,23 +64,23 @@
 
             <div class="grid grid-cols-2" style="gap: 24px;">
                 <div class="form-group">
-                    <label class="form-label">Scheduled Start *</label>
-                    <input type="datetime-local" name="scheduled_start" class="form-control" required>
+                    <label for="change_scheduled_start" class="form-label">Scheduled Start *</label>
+                    <input type="datetime-local" id="change_scheduled_start" name="scheduled_start" class="form-control" required>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Scheduled End *</label>
-                    <input type="datetime-local" name="scheduled_end" class="form-control" required>
+                    <label for="change_scheduled_end" class="form-label">Scheduled End *</label>
+                    <input type="datetime-local" id="change_scheduled_end" name="scheduled_end" class="form-control" required>
                 </div>
             </div>
 
             <div class="form-group">
-                <label class="form-label">Backout Plan *</label>
-                <textarea name="backout_plan" class="form-control" rows="3" placeholder="Steps to rollback if the change fails" required></textarea>
+                <label for="change_backout_plan" class="form-label">Backout Plan *</label>
+                <textarea id="change_backout_plan" name="backout_plan" class="form-control" rows="3" placeholder="Steps to rollback if the change fails" required></textarea>
             </div>
 
             <div class="form-group">
-                <label class="form-label">Test Plan</label>
-                <textarea name="test_plan" class="form-control" rows="3" placeholder="How will you verify the change is successful?"></textarea>
+                <label for="change_test_plan" class="form-label">Test Plan</label>
+                <textarea id="change_test_plan" name="test_plan" class="form-control" rows="3" placeholder="How will you verify the change is successful?"></textarea>
             </div>
 
             <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px;">
