@@ -5,128 +5,169 @@
     body {
         min-height: 100vh;
         display: flex;
-        background: #f4f6f9;
+        margin: 0;
+        overflow: hidden;
     }
 
-    .left-panel {
-        width: 40%;
-        background: linear-gradient(135deg, #0f1c3f 0%, #1a365d 50%, #4c1d95 100%);
+    /* Left Panel - Branding & Video */
+    .auth-left-panel {
+        flex: 1;
+        background: linear-gradient(135deg, #1e3a5f 0%, #2d4a6f 50%, #1e3a5f 100%);
         display: flex;
         flex-direction: column;
         justify-content: center;
-        align-items: center;
-        padding: 40px;
+        padding: 60px;
+        color: #fff;
         position: relative;
         overflow: hidden;
     }
 
-    .left-panel::before {
-        content: '';
+    /* Video Background Support */
+    .auth-video-background {
         position: absolute;
         top: 0;
         left: 0;
-        right: 0;
-        bottom: 0;
-        background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-        opacity: 0.5;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
+        opacity: 0.15;
     }
 
-    .brand-content {
-        position: relative;
+    .auth-video-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, rgba(30, 58, 95, 0.9) 0%, rgba(45, 74, 111, 0.85) 50%, rgba(30, 58, 95, 0.9) 100%);
         z-index: 1;
-        text-align: center;
-        color: #fff;
     }
 
-    .logo-icon {
-        width: 100px;
-        height: 100px;
-        background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
-        border-radius: 24px;
+    /* Fallback Image Background */
+    .auth-image-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
+        opacity: 0.2;
+    }
+
+    .auth-brand-section {
+        position: relative;
+        z-index: 2;
+        margin-bottom: 60px;
+    }
+
+    .auth-brand-logo {
+        width: 64px;
+        height: 64px;
+        background: #fff;
+        border-radius: 12px;
         display: flex;
         align-items: center;
         justify-content: center;
-        margin: 0 auto 20px;
-        box-shadow: 0 20px 40px rgba(59, 130, 246, 0.3);
-        animation: pulse 2s ease-in-out infinite;
+        margin-bottom: 24px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
     }
 
-    @keyframes pulse {
-        0%, 100% { transform: scale(1); }
-        50% { transform: scale(1.05); }
+    .auth-brand-logo span {
+        font-size: 24px;
+        font-weight: 700;
+        color: #1e3a5f;
     }
 
-    .logo-icon i {
-        font-size: 48px;
-        color: #fff;
-    }
-
-    .brand-title {
+    .auth-brand-name {
         font-size: 32px;
         font-weight: 700;
         margin-bottom: 8px;
+        color: #fff;
     }
 
-    .brand-subtitle {
-        font-size: 14px;
-        opacity: 0.8;
-        margin-bottom: 50px;
+    .auth-brand-tagline {
+        font-size: 18px;
+        color: rgba(255, 255, 255, 0.9);
+        line-height: 1.5;
     }
 
-    .features-list {
-        text-align: left;
-        max-width: 300px;
-    }
-
-    .feature-item {
+    /* Features List */
+    .auth-features-list {
+        position: relative;
+        z-index: 2;
         display: flex;
-        align-items: flex-start;
-        margin-bottom: 24px;
-        opacity: 0.9;
+        flex-direction: column;
+        gap: 24px;
     }
 
-    .feature-icon {
-        width: 40px;
-        height: 40px;
-        background: rgba(255,255,255,0.1);
+    .auth-feature-item {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .auth-feature-icon {
+        width: 44px;
+        height: 44px;
         border-radius: 10px;
         display: flex;
         align-items: center;
         justify-content: center;
-        margin-right: 16px;
+        font-size: 18px;
         flex-shrink: 0;
     }
 
-    .feature-icon i {
-        font-size: 18px;
-        color: #60a5fa;
+    .auth-feature-icon.yellow {
+        background: #fbbf24;
+        color: #1e3a5f;
     }
 
-    .feature-text h4 {
-        font-size: 14px;
-        font-weight: 600;
-        margin-bottom: 4px;
+    .auth-feature-icon.pink {
+        background: linear-gradient(135deg, #ec4899, #8b5cf6);
+        color: #fff;
     }
 
-    .feature-text p {
-        font-size: 12px;
-        opacity: 0.7;
-        line-height: 1.4;
+    .auth-feature-icon.orange {
+        background: #f97316;
+        color: #fff;
     }
 
-    .right-panel {
-        width: 60%;
+    .auth-feature-icon.green {
+        background: #22c55e;
+        color: #fff;
+    }
+
+    .auth-feature-icon.blue {
+        background: #3b82f6;
+        color: #fff;
+    }
+
+    .auth-feature-text {
+        font-size: 16px;
+        color: rgba(255, 255, 255, 0.95);
+        line-height: 1.5;
+    }
+
+    /* Right Panel - Form */
+    .auth-right-panel {
+        width: 520px;
+        min-width: 520px;
+        background: #fff;
         display: flex;
         flex-direction: column;
         justify-content: center;
-        align-items: center;
-        padding: 40px;
-        background: #fff;
+        padding: 60px;
+        overflow-y: auto;
+        position: relative;
+        z-index: 2;
     }
 
-    .form-container {
+    .auth-form-container {
         width: 100%;
-        max-width: 420px;
+        max-width: 400px;
+        margin: 0 auto;
     }
 
     .form-header {
@@ -134,71 +175,390 @@
     }
 
     .form-header h1 {
-        font-size: 28px;
+        font-size: 32px;
         font-weight: 700;
-        color: #0f1c3f;
+        color: #111827;
         margin-bottom: 8px;
     }
 
     .form-header p {
-        font-size: 14px;
-        color: #6b7785;
+        font-size: 15px;
+        color: #6b7280;
+        line-height: 1.5;
     }
 
-    @media (max-width: 768px) {
-        .left-panel {
+    /* Form Elements */
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-label {
+        display: block;
+        font-size: 14px;
+        font-weight: 500;
+        color: #374151;
+        margin-bottom: 8px;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 14px 16px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        font-size: 15px;
+        color: #111827;
+        background: #fff;
+        transition: all 0.2s;
+        font-family: inherit;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .form-control::placeholder {
+        color: #9ca3af;
+    }
+
+    .input-wrapper {
+        position: relative;
+    }
+
+    .input-wrapper .toggle-password,
+    .btn-toggle-password {
+        position: absolute;
+        right: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: #9ca3af;
+        cursor: pointer;
+        padding: 4px;
+        font-size: 14px;
+        z-index: 1;
+    }
+
+    .input-wrapper .toggle-password:hover,
+    .btn-toggle-password:hover {
+        color: #6b7280;
+    }
+
+    /* Form Options */
+    .form-options {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+    }
+
+    .remember-me {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+    }
+
+    .remember-me input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        border-radius: 4px;
+        border: 1px solid #d1d5db;
+        cursor: pointer;
+        accent-color: #2563eb;
+    }
+
+    .remember-me span {
+        font-size: 14px;
+        color: #374151;
+        user-select: none;
+    }
+
+    .forgot-password {
+        font-size: 14px;
+        color: #2563eb;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .forgot-password:hover {
+        text-decoration: underline;
+    }
+
+    /* Buttons */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 14px 16px;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        border: none;
+        text-decoration: none;
+        font-family: inherit;
+    }
+
+    .btn-primary {
+        width: 100%;
+        background: #1e3a5f;
+        color: #fff;
+        margin-bottom: 24px;
+    }
+
+    .btn-primary:hover {
+        background: #15304f;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(30, 58, 95, 0.3);
+    }
+
+    .btn-primary:active {
+        transform: scale(0.98);
+    }
+
+    .btn-primary.loading {
+        pointer-events: none;
+        opacity: 0.8;
+    }
+
+    .btn-primary.loading::after {
+        content: '';
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        border: 2px solid #fff;
+        border-top-color: transparent;
+        border-radius: 50%;
+        margin-left: 8px;
+        animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+
+    /* Divider */
+    .divider {
+        position: relative;
+        text-align: center;
+        margin: 24px 0;
+    }
+
+    .divider::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: #e5e7eb;
+    }
+
+    .divider span {
+        position: relative;
+        background: #fff;
+        padding: 0 16px;
+        font-size: 14px;
+        color: #6b7280;
+    }
+
+    /* SSO Buttons */
+    .sso-buttons {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .btn-sso,
+    .btn-outline {
+        flex: 1;
+        padding: 12px 16px;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #374151;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        transition: all 0.2s;
+        text-decoration: none;
+    }
+
+    .btn-sso:hover,
+    .btn-outline:hover {
+        background: #f9fafb;
+        border-color: #d1d5db;
+    }
+
+    .btn-sso .icon,
+    .btn-outline .icon {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+    }
+
+    .btn-sso .icon.microsoft,
+    .btn-outline .fab.fa-microsoft {
+        color: #00a4ef;
+    }
+
+    .btn-sso .icon.google,
+    .btn-outline .fab.fa-google {
+        color: #ea4335;
+    }
+
+    /* Sign up/Sign in link */
+    .auth-link {
+        text-align: center;
+        font-size: 14px;
+        color: #6b7280;
+        margin-top: 24px;
+    }
+
+    .auth-link a {
+        color: #2563eb;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .auth-link a:hover {
+        text-decoration: underline;
+    }
+
+    /* Demo Credentials / Alert */
+    .demo-credentials,
+    .alert {
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        border-radius: 8px;
+        padding: 16px;
+        margin-bottom: 24px;
+    }
+
+    .demo-credentials h4,
+    .alert strong {
+        font-size: 14px;
+        font-weight: 600;
+        color: #1e40af;
+        margin-bottom: 8px;
+    }
+
+    .demo-credentials p,
+    .alert p {
+        font-size: 13px;
+        color: #1e40af;
+        margin: 4px 0;
+    }
+
+    .demo-credentials span,
+    .alert small {
+        color: #374151;
+    }
+
+    .alert-warning {
+        background: rgba(245, 158, 11, 0.1);
+        border-color: #f59e0b;
+    }
+
+    .alert-warning h4,
+    .alert-warning strong,
+    .alert-warning p {
+        color: #92400e;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+        .auth-left-panel {
             display: none;
         }
-        .right-panel {
+        .auth-right-panel {
             width: 100%;
+            min-width: auto;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .auth-right-panel {
+            padding: 30px 24px;
+        }
+        .sso-buttons {
+            flex-direction: column;
+        }
+        .form-header h1 {
+            font-size: 28px;
         }
     }
 </style>
 {% endblock %}
 
 {% block body %}
-<div class="left-panel">
-    <div class="brand-content">
-        <div class="logo-icon">
-            <i class="fas fa-eye"></i>
-        </div>
-        <h1 class="brand-title">LinkedEye-FinSpot</h1>
-        <p class="brand-subtitle">Enterprise Incident Management Platform</p>
+<div class="auth-left-panel">
+    <!-- Video Background (optional) -->
+    <video class="auth-video-background" autoplay muted loop playsinline>
+        <source src="{{ url_for('static', filename='videos/login-bg.mp4') }}" type="video/mp4">
+        <!-- Fallback to image if video not available -->
+    </video>
+    <!-- Fallback Image Background -->
+    <img src="{{ url_for('static', filename='images/login-bg.jpg') }}" alt="" class="auth-image-background" onerror="this.style.display='none'">
+    
+    <!-- Overlay -->
+    <div class="auth-video-overlay"></div>
 
-        <div class="features-list">
-            <div class="feature-item">
-                <div class="feature-icon">
-                    <i class="fas fa-bolt"></i>
-                </div>
-                <div class="feature-text">
-                    <h4>Real-time Monitoring</h4>
-                    <p>Monitor incidents, changes, and problems in real-time</p>
-                </div>
+    <!-- Brand Section -->
+    <div class="auth-brand-section">
+        <div class="auth-brand-logo">
+            <span>LE</span>
+        </div>
+        <h1 class="auth-brand-name">LinkedEye-FinSpot</h1>
+        <p class="auth-brand-tagline">Enterprise Incident Management Platform</p>
+    </div>
+
+    <!-- Features List -->
+    <div class="auth-features-list">
+        <div class="auth-feature-item">
+            <div class="auth-feature-icon yellow">
+                <i class="fas fa-bolt"></i>
             </div>
-            <div class="feature-item">
-                <div class="feature-icon">
-                    <i class="fas fa-chart-line"></i>
-                </div>
-                <div class="feature-text">
-                    <h4>Advanced Analytics</h4>
-                    <p>Gain insights with powerful reporting and analytics</p>
-                </div>
+            <span class="auth-feature-text">Real-time incident tracking and resolution</span>
+        </div>
+        <div class="auth-feature-item">
+            <div class="auth-feature-icon pink">
+                <i class="fas fa-chart-bar"></i>
             </div>
-            <div class="feature-item">
-                <div class="feature-icon">
-                    <i class="fas fa-shield-alt"></i>
-                </div>
-                <div class="feature-text">
-                    <h4>Enterprise Security</h4>
-                    <p>Bank-grade security with SSO and RBAC</p>
-                </div>
+            <span class="auth-feature-text">Advanced analytics and reporting</span>
+        </div>
+        <div class="auth-feature-item">
+            <div class="auth-feature-icon orange">
+                <i class="fas fa-bell"></i>
             </div>
+            <span class="auth-feature-text">Automated notifications and alerts</span>
+        </div>
+        <div class="auth-feature-item">
+            <div class="auth-feature-icon green">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <span class="auth-feature-text">Enterprise-grade security</span>
+        </div>
+        <div class="auth-feature-item">
+            <div class="auth-feature-icon blue">
+                <i class="fas fa-link"></i>
+            </div>
+            <span class="auth-feature-text">DevOps integration ready</span>
         </div>
     </div>
 </div>
 
-<div class="right-panel">
-    <div class="form-container">
+<div class="auth-right-panel">
+    <div class="auth-form-container">
         {% block auth_content %}{% endblock %}
     </div>
 </div>

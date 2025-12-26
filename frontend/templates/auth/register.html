@@ -1,77 +1,144 @@
 {% extends "layouts/auth_layout.html" %}
 
-{% block title %}Register | LinkedEye-FinSpot{% endblock %}
+{% block title %}Create Account | LinkedEye-FinSpot{% endblock %}
 
 {% block auth_content %}
 <div class="form-header">
     <h1>Create Account</h1>
-    <p>Get started with LinkedEye-FinSpot</p>
+    <p>Get started with LinkedEye-FinSpot enterprise platform</p>
 </div>
 
-<form method="POST" action="{{ url_for('auth.register') }}">
+<form method="POST" action="{{ url_for('auth.register') }}" id="registerForm">
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
         <div class="form-group">
-            <label class="form-label">First Name</label>
-            <input type="text" name="first_name" class="form-control" placeholder="John" required>
+            <label for="first_name" class="form-label">First Name</label>
+            <input type="text" id="first_name" name="first_name" class="form-control" placeholder="John" required autofocus>
         </div>
         <div class="form-group">
-            <label class="form-label">Last Name</label>
-            <input type="text" name="last_name" class="form-control" placeholder="Doe" required>
+            <label for="last_name" class="form-label">Last Name</label>
+            <input type="text" id="last_name" name="last_name" class="form-control" placeholder="Doe" required>
         </div>
     </div>
 
     <div class="form-group">
-        <label class="form-label">Email Address</label>
-        <input type="email" name="email" class="form-control" placeholder="john@company.com" required>
+        <label for="email" class="form-label">Email Address</label>
+        <input type="email" id="email" name="email" class="form-control" placeholder="john@company.com" required>
     </div>
 
     <div class="form-group">
-        <label class="form-label">Organization</label>
-        <input type="text" name="organization" class="form-control" placeholder="Company Name">
+        <label for="organization" class="form-label">Organization</label>
+        <input type="text" id="organization" name="organization" class="form-control" placeholder="Company Name">
     </div>
 
     <div class="form-group">
-        <label class="form-label">Password</label>
-        <input type="password" name="password" class="form-control" placeholder="Create a strong password" required>
-        <small style="color: #9ca3af; font-size: 11px;">Minimum 8 characters with uppercase, lowercase, and numbers</small>
+        <label for="password" class="form-label">Password</label>
+        <div class="input-wrapper">
+            <input type="password" id="password" name="password" class="form-control" placeholder="Create a strong password" required>
+            <button type="button" class="toggle-password btn-toggle-password" id="togglePassword" aria-label="Toggle password visibility">
+                <i class="fas fa-eye-slash"></i>
+            </button>
+        </div>
+        <small style="color: #9ca3af; font-size: 11px; margin-top: 4px; display: block;">Minimum 8 characters with uppercase, lowercase, and numbers</small>
     </div>
 
     <div class="form-group">
-        <label class="form-label">Confirm Password</label>
-        <input type="password" name="confirm_password" class="form-control" placeholder="Confirm your password" required>
+        <label for="confirm_password" class="form-label">Confirm Password</label>
+        <div class="input-wrapper">
+            <input type="password" id="confirm_password" name="confirm_password" class="form-control" placeholder="Confirm your password" required>
+            <button type="button" class="toggle-password btn-toggle-password" id="toggleConfirmPassword" aria-label="Toggle password visibility">
+                <i class="fas fa-eye-slash"></i>
+            </button>
+        </div>
     </div>
 
     <div style="margin-bottom: 24px;">
-        <label style="display: flex; align-items: flex-start; gap: 8px; cursor: pointer;">
-            <input type="checkbox" name="agree_terms" required style="margin-top: 4px;">
-            <span style="font-size: 13px; color: #6b7785;">
-                I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+        <label class="remember-me" style="cursor: pointer;">
+            <input type="checkbox" id="agree_terms" name="agree_terms" required>
+            <span style="font-size: 13px; color: #374151;">
+                I agree to the <a href="#" style="color: #2563eb;">Terms of Service</a> and <a href="#" style="color: #2563eb;">Privacy Policy</a>
             </span>
         </label>
     </div>
 
-    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">
+    <button type="submit" class="btn btn-primary" id="registerBtn">
         <i class="fas fa-user-plus"></i>
         Create Account
     </button>
 </form>
 
-<div style="margin: 24px 0; text-align: center; color: #9ca3af; font-size: 13px;">
-    Or sign up with
+<div class="divider">
+    <span>or sign up with</span>
 </div>
 
-<div style="display: flex; gap: 12px;">
-    <button class="btn btn-outline" style="flex: 1;">
-        <i class="fab fa-microsoft" style="color: #00a4ef;"></i>
+<div class="sso-buttons">
+    <button type="button" class="btn-sso" onclick="ssoLogin('microsoft')">
+        <i class="fab fa-microsoft"></i>
         Microsoft
     </button>
-    <button class="btn btn-outline" style="flex: 1;">
-        <i class="fab fa-google" style="color: #ea4335;"></i>
+    <button type="button" class="btn-sso" onclick="ssoLogin('google')">
+        <i class="fab fa-google"></i>
         Google
     </button>
 </div>
 
-<div style="margin-top: 32px; text-align: center; font-size: 13px; color: #6b7785;">
+<p class="auth-link">
     Already have an account? <a href="{{ url_for('auth.login') }}">Sign in</a>
-</div>
+</p>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Toggle password visibility
+    function setupPasswordToggle(toggleId, inputId) {
+        const toggleBtn = document.getElementById(toggleId);
+        const passwordInput = document.getElementById(inputId);
+        
+        if (toggleBtn && passwordInput) {
+            toggleBtn.addEventListener('click', function() {
+                const icon = this.querySelector('i');
+                
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                } else {
+                    passwordInput.type = 'password';
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                }
+            });
+        }
+    }
+
+    setupPasswordToggle('togglePassword', 'password');
+    setupPasswordToggle('toggleConfirmPassword', 'confirm_password');
+
+    // Form submission loading state
+    const registerForm = document.getElementById('registerForm');
+    const registerBtn = document.getElementById('registerBtn');
+    
+    if (registerForm && registerBtn) {
+        registerForm.addEventListener('submit', function(e) {
+            // Validate password match
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm_password').value;
+            
+            if (password !== confirmPassword) {
+                e.preventDefault();
+                alert('Passwords do not match');
+                return false;
+            }
+            
+            registerBtn.classList.add('loading');
+            registerBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating account...';
+        });
+    }
+
+    // SSO Login
+    function ssoLogin(provider) {
+        console.log('Initiating SSO with:', provider);
+        // Implement SSO logic here
+        alert('SSO with ' + provider + ' would be initiated here');
+    }
+</script>
 {% endblock %}

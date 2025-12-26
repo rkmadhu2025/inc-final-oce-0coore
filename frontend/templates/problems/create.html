@@ -15,12 +15,12 @@
         <form method="POST" action="{{ url_for('problems.create') }}">
             <div class="grid grid-cols-2" style="gap: 24px;">
                 <div class="form-group">
-                    <label class="form-label">Title *</label>
-                    <input type="text" name="title" class="form-control" placeholder="Brief description of the problem" required>
+                    <label for="problem_title" class="form-label">Title *</label>
+                    <input type="text" id="problem_title" name="title" class="form-control" placeholder="Brief description of the problem" required>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Category *</label>
-                    <select name="category" class="form-control" required>
+                    <label for="problem_category" class="form-label">Category *</label>
+                    <select id="problem_category" name="category" class="form-control" required>
                         <option value="">Select category</option>
                         <option value="network">Network</option>
                         <option value="database">Database</option>
@@ -32,14 +32,14 @@
             </div>
 
             <div class="form-group">
-                <label class="form-label">Description *</label>
-                <textarea name="description" class="form-control" rows="4" placeholder="Detailed description of the problem symptoms" required></textarea>
+                <label for="problem_description" class="form-label">Description *</label>
+                <textarea id="problem_description" name="description" class="form-control" rows="4" placeholder="Detailed description of the problem symptoms" required></textarea>
             </div>
 
             <div class="grid grid-cols-2" style="gap: 24px;">
                 <div class="form-group">
-                    <label class="form-label">Priority</label>
-                    <select name="priority" class="form-control">
+                    <label for="problem_priority" class="form-label">Priority</label>
+                    <select id="problem_priority" name="priority" class="form-control">
                         <option value="low">Low</option>
                         <option value="medium" selected>Medium</option>
                         <option value="high">High</option>
@@ -47,8 +47,8 @@
                     </select>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Impact</label>
-                    <select name="impact" class="form-control">
+                    <label for="problem_impact" class="form-label">Impact</label>
+                    <select id="problem_impact" name="impact" class="form-control">
                         <option value="low">Low</option>
                         <option value="medium" selected>Medium</option>
                         <option value="high">High</option>
@@ -57,18 +57,18 @@
             </div>
 
             <div class="form-group">
-                <label class="form-label">Related Incidents</label>
-                <select name="related_incidents" class="form-control" multiple style="height: 120px;">
+                <label for="problem_related_incidents" class="form-label">Related Incidents</label>
+                <select id="problem_related_incidents" name="related_incidents" class="form-control" multiple style="height: 120px;">
                     <option value="INC0012345">INC0012345 - Payment processing error</option>
                     <option value="INC0012344">INC0012344 - Database connection timeout</option>
                     <option value="INC0012343">INC0012343 - Transaction failure</option>
                 </select>
-                <small style="color: var(--text-secondary);">Hold Ctrl/Cmd to select multiple incidents</small>
+                <small style="color: var(--text-secondary); display: block; margin-top: 4px;">Hold Ctrl/Cmd to select multiple incidents</small>
             </div>
 
             <div class="form-group">
-                <label class="form-label">Initial Analysis</label>
-                <textarea name="initial_analysis" class="form-control" rows="3" placeholder="Any initial observations or suspected causes"></textarea>
+                <label for="problem_initial_analysis" class="form-label">Initial Analysis</label>
+                <textarea id="problem_initial_analysis" name="initial_analysis" class="form-control" rows="3" placeholder="Any initial observations or suspected causes"></textarea>
             </div>
 
             <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px;">

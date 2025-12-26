@@ -1,0 +1,166 @@
+# ============================================
+# LinkedEye-FinSpot Ingress Configuration
+# Enterprise ITSM & Incident Management Platform
+# Frontend: fs-le-dev-inc.finspot.in
+# Backend API: fs-le-dev-inc.api.finspot.in
+# ============================================
+
+# Main Ingress for Frontend
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: linkedeye-frontend-ingress
+  namespace: linkedeye-finspot
+  labels:
+    app: linkedeye-finspot
+    app.kubernetes.io/name: linkedeye-finspot
+    app.kubernetes.io/component: ingress
+    app.kubernetes.io/part-of: linkedeye
+  annotations:
+    # Ingress class
+    kubernetes.io/ingress.class: nginx
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+
+    # Proxy settings
+    nginx.ingress.kubernetes.io/proxy-body-size: "50m"
+    nginx.ingress.kubernetes.io/proxy-connect-timeout: "60"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "300"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "300"
+    nginx.ingress.kubernetes.io/proxy-buffer-size: "8k"
+
+    # Session affinity for frontend (required for filesystem sessions)
+    nginx.ingress.kubernetes.io/affinity: "cookie"
+    nginx.ingress.kubernetes.io/affinity-mode: "persistent"
+    nginx.ingress.kubernetes.io/session-cookie-name: "SERVERID"
+    nginx.ingress.kubernetes.io/session-cookie-max-age: "86400"
+    nginx.ingress.kubernetes.io/session-cookie-change-on-failure: "true"
+    nginx.ingress.kubernetes.io/session-cookie-samesite: "Lax"
+    nginx.ingress.kubernetes.io/session-cookie-path: "/"
+
+    # Security headers
+    nginx.ingress.kubernetes.io/configuration-snippet: |
+      add_header X-Frame-Options "SAMEORIGIN" always;
+      add_header X-Content-Type-Options "nosniff" always;
+      add_header X-XSS-Protection "1; mode=block" always;
+      add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+      add_header Permissions-Policy "geolocation=(), microphone=(), camera=()" always;
+
+    # Rate limiting
+    nginx.ingress.kubernetes.io/limit-rps: "50"
+    nginx.ingress.kubernetes.io/limit-connections: "20"
+
+    # TLS with LetsEncrypt
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - fs-le-dev-inc.finspot.in
+      secretName: finspot-wildcard-tls
+  rules:
+    - host: fs-le-dev-inc.finspot.in
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: linkedeye-frontend-service
+                port:
+                  number: 8000
+
+---
+# Backend API Ingress with CORS and WebSocket support
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: linkedeye-backend-ingress
+  namespace: linkedeye-finspot
+  labels:
+    app: linkedeye-finspot
+    app.kubernetes.io/name: linkedeye-finspot
+    app.kubernetes.io/component: api-ingress
+    app.kubernetes.io/part-of: linkedeye
+  annotations:
+    # Ingress class
+    kubernetes.io/ingress.class: nginx
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+
+    # Proxy settings
+    nginx.ingress.kubernetes.io/proxy-body-size: "50m"
+    nginx.ingress.kubernetes.io/proxy-connect-timeout: "60"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-buffer-size: "8k"
+
+    # WebSocket support
+    nginx.ingress.kubernetes.io/proxy-http-version: "1.1"
+    nginx.ingress.kubernetes.io/upstream-hash-by: "$binary_remote_addr"
+    nginx.ingress.kubernetes.io/configuration-snippet: |
+      proxy_set_header Upgrade $http_upgrade;
+      proxy_set_header Connection "upgrade";
+      add_header X-Frame-Options "DENY" always;
+      add_header X-Content-Type-Options "nosniff" always;
+      add_header X-XSS-Protection "1; mode=block" always;
+
+    # CORS Configuration
+    nginx.ingress.kubernetes.io/enable-cors: "true"
+    nginx.ingress.kubernetes.io/cors-allow-origin: "https://fs-le-dev-inc.finspot.in"
+    nginx.ingress.kubernetes.io/cors-allow-methods: "GET, POST, PUT, PATCH, DELETE, OPTIONS"
+    nginx.ingress.kubernetes.io/cors-allow-headers: "Authorization, Content-Type, Accept, Origin, X-Requested-With, X-CSRF-Token"
+    nginx.ingress.kubernetes.io/cors-allow-credentials: "true"
+    nginx.ingress.kubernetes.io/cors-max-age: "86400"
+
+    # Rate limiting for API
+    nginx.ingress.kubernetes.io/limit-rps: "100"
+    nginx.ingress.kubernetes.io/limit-connections: "50"
+
+    # TLS with LetsEncrypt
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - fs-le-dev-inc.api.finspot.in
+      secretName: finspot-wildcard-tls
+  rules:
+    - host: fs-le-dev-inc.api.finspot.in
+      http:
+        paths:
+          # Health check endpoint
+          - path: /health
+            pathType: Exact
+            backend:
+              service:
+                name: linkedeye-backend-service
+                port:
+                  number: 5000
+          # API endpoints
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: linkedeye-backend-service
+                port:
+                  number: 5000
+          # WebSocket endpoint (if applicable)
+          - path: /socket.io
+            pathType: Prefix
+            backend:
+              service:
+                name: linkedeye-backend-service
+                port:
+                  number: 5000
+          # Catch-all for other backend routes
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: linkedeye-backend-service
+                port:
+                  number: 5000
+
+# Using existing wildcard certificate: finspot-wildcard-tls
+# The certificate should already exist in the cluster

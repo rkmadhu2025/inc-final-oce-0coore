@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(kubectl apply:*)",
+      "Bash(kubectl wait:*)",
+      "Bash(kubectl logs:*)",
+      "Bash(kubectl get:*)",
+      "Bash(kubectl describe:*)",
+      "Bash(kubectl delete:*)",
+      "Bash(python3:*)",
+      "Bash(curl:*)",
+      "Bash(kubectl rollout restart:*)",
+      "Bash(kubectl rollout:*)",
+      "Bash(docker login:*)",
+      "Bash(docker push:*)",
+      "Bash(kubectl exec:*)"
+    ]
+  }
+}

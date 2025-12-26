@@ -2,31 +2,334 @@
 
 {% block title %}Incidents | LinkedEye-FinSpot{% endblock %}
 
-{% block content %}
-<!-- Page Header -->
-<div class="page-header">
-    <div>
-        <h1 class="page-title">Incident Management</h1>
-        <p class="page-subtitle">Manage and track all incidents</p>
-    </div>
-    <div style="display: flex; gap: 12px;">
-        <button class="btn btn-secondary">
-            <i class="fas fa-download"></i>
-            Export
-        </button>
-        <a href="{{ url_for('incidents.create') }}" class="btn btn-primary">
-            <i class="fas fa-plus"></i>
-            New Incident
-        </a>
-    </div>
-</div>
+{% block extra_css %}
+<style>
+    /* Incident Page Theming - Critical/Operational Context */
+    .incident-page-theme {
+        background: linear-gradient(135deg, #fef3f2 0%, #fff5f5 50%, #fef3f2 100%);
+        min-height: calc(100vh - var(--header-height));
+        padding: 24px;
+        margin: calc(-24px);
+    }
 
-<!-- Filters -->
-<div class="card" style="margin-bottom: 24px;">
-    <div class="card-body">
-        <div class="filter-bar" style="padding: 0;">
+    .incident-page-theme .page-header {
+        background: linear-gradient(135deg, #ffffff 0%, #fef3f2 100%);
+        padding: 24px;
+        border-radius: 12px;
+        border: 1px solid rgba(239, 68, 68, 0.1);
+        margin-bottom: 24px;
+        box-shadow: 0 2px 8px rgba(239, 68, 68, 0.05);
+    }
+
+    .incident-page-theme .page-title {
+        color: #7f1d1d;
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .incident-page-theme .page-title::before {
+        content: '';
+        width: 4px;
+        height: 32px;
+        background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%);
+        border-radius: 2px;
+    }
+
+    .incident-page-theme .page-subtitle {
+        color: #991b1b;
+        font-size: 14px;
+        margin-left: 16px;
+    }
+
+    /* Stats Row with Incident Theme */
+    .incident-stats-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .incident-stat-card {
+        background: #fff;
+        border: 1px solid rgba(239, 68, 68, 0.15);
+        border-radius: 12px;
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        transition: all 0.2s;
+        box-shadow: 0 2px 4px rgba(239, 68, 68, 0.05);
+    }
+
+    .incident-stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(239, 68, 68, 0.1);
+        border-color: rgba(239, 68, 68, 0.3);
+    }
+
+    .incident-stat-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        flex-shrink: 0;
+    }
+
+    .incident-stat-card.critical .incident-stat-icon {
+        background: linear-gradient(135deg, rgba(239, 68, 68, 0.15) 0%, rgba(220, 38, 38, 0.1) 100%);
+        color: #dc2626;
+    }
+
+    .incident-stat-card.high .incident-stat-icon {
+        background: linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, rgba(217, 119, 6, 0.1) 100%);
+        color: #d97706;
+    }
+
+    .incident-stat-card.medium .incident-stat-icon {
+        background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(37, 99, 235, 0.1) 100%);
+        color: #2563eb;
+    }
+
+    .incident-stat-card.low .incident-stat-icon {
+        background: linear-gradient(135deg, rgba(107, 114, 128, 0.15) 0%, rgba(75, 85, 99, 0.1) 100%);
+        color: #4b5563;
+    }
+
+    .incident-stat-card.resolved .incident-stat-icon {
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(5, 150, 105, 0.1) 100%);
+        color: #059669;
+    }
+
+    .incident-stat-content .stat-value {
+        font-size: 28px;
+        font-weight: 700;
+        color: #111827;
+        line-height: 1;
+        margin-bottom: 4px;
+    }
+
+    .incident-stat-content .stat-label {
+        font-size: 13px;
+        color: #6b7280;
+        font-weight: 500;
+    }
+
+    /* Filter Bar with Incident Theme */
+    .incident-filter-bar {
+        background: #fff;
+        border: 1px solid rgba(239, 68, 68, 0.15);
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 24px;
+        box-shadow: 0 2px 4px rgba(239, 68, 68, 0.05);
+    }
+
+    /* Table with Incident Theme */
+    .incident-table-wrapper {
+        background: #fff;
+        border: 1px solid rgba(239, 68, 68, 0.15);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(239, 68, 68, 0.05);
+    }
+
+    .incident-table-wrapper .data-table thead {
+        background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+    }
+
+    .incident-table-wrapper .data-table thead th {
+        color: #7f1d1d;
+        font-weight: 600;
+        border-bottom: 2px solid rgba(239, 68, 68, 0.2);
+    }
+
+    .incident-table-wrapper .data-table tbody tr {
+        transition: all 0.15s;
+    }
+
+    .incident-table-wrapper .data-table tbody tr:hover {
+        background: #fef2f2;
+    }
+
+    /* Priority Badges - Enhanced */
+    .badge-priority {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .badge-priority::before {
+        content: '';
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+    .badge-priority.p1,
+    .badge-priority.critical {
+        background: rgba(239, 68, 68, 0.15);
+        color: #dc2626;
+        border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .badge-priority.p2,
+    .badge-priority.high {
+        background: rgba(245, 158, 11, 0.15);
+        color: #d97706;
+        border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .badge-priority.p3,
+    .badge-priority.medium {
+        background: rgba(59, 130, 246, 0.15);
+        color: #2563eb;
+        border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .badge-priority.p4,
+    .badge-priority.low {
+        background: rgba(107, 114, 128, 0.15);
+        color: #4b5563;
+        border: 1px solid rgba(107, 114, 128, 0.3);
+    }
+
+    /* Status Badges - Enhanced */
+    .badge-status {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .badge-status.new {
+        background: rgba(59, 130, 246, 0.15);
+        color: #2563eb;
+        border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .badge-status.in_progress,
+    .badge-status.in-progress {
+        background: rgba(245, 158, 11, 0.15);
+        color: #d97706;
+        border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .badge-status.pending {
+        background: rgba(245, 158, 11, 0.15);
+        color: #d97706;
+        border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .badge-status.resolved {
+        background: rgba(16, 185, 129, 0.15);
+        color: #059669;
+        border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .badge-status.closed {
+        background: rgba(107, 114, 128, 0.15);
+        color: #4b5563;
+        border: 1px solid rgba(107, 114, 128, 0.3);
+    }
+
+    /* Action Buttons */
+    .incident-page-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="incident-page-theme">
+    <!-- Page Header -->
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Incident Management</h1>
+            <p class="page-subtitle">Manage and track all incidents across environments</p>
+        </div>
+        <div class="incident-page-actions">
+            <button class="btn btn-secondary">
+                <i class="fas fa-download"></i>
+                Export
+            </button>
+            <a href="{{ url_for('incidents.create') }}" class="btn btn-primary">
+                <i class="fas fa-plus"></i>
+                New Incident
+            </a>
+        </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="incident-stats-row">
+        <div class="incident-stat-card critical">
+            <div class="incident-stat-icon">
+                <i class="fas fa-fire"></i>
+            </div>
+            <div class="incident-stat-content">
+                <div class="stat-value">3</div>
+                <div class="stat-label">Critical</div>
+            </div>
+        </div>
+        <div class="incident-stat-card high">
+            <div class="incident-stat-icon">
+                <i class="fas fa-exclamation-circle"></i>
+            </div>
+            <div class="incident-stat-content">
+                <div class="stat-value">8</div>
+                <div class="stat-label">High</div>
+            </div>
+        </div>
+        <div class="incident-stat-card medium">
+            <div class="incident-stat-icon">
+                <i class="fas fa-exclamation"></i>
+            </div>
+            <div class="incident-stat-content">
+                <div class="stat-value">12</div>
+                <div class="stat-label">Medium</div>
+            </div>
+        </div>
+        <div class="incident-stat-card low">
+            <div class="incident-stat-icon">
+                <i class="fas fa-info-circle"></i>
+            </div>
+            <div class="incident-stat-content">
+                <div class="stat-value">5</div>
+                <div class="stat-label">Low</div>
+            </div>
+        </div>
+        <div class="incident-stat-card resolved">
+            <div class="incident-stat-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="incident-stat-content">
+                <div class="stat-value">156</div>
+                <div class="stat-label">Resolved (30d)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="incident-filter-bar">
+        <div class="filter-bar">
             <div class="filter-group">
-                <input type="text" class="form-control" placeholder="Search incidents..." style="width: 300px;">
+                <input type="text" class="form-control" name="search" placeholder="Search incidents..." style="width: 300px;">
             </div>
             <div class="filter-group">
                 <select class="filter-select" name="status">
@@ -63,11 +366,9 @@
             </button>
         </div>
     </div>
-</div>
 
-<!-- Incidents Table -->
-<div class="card">
-    <div class="card-body" style="padding: 0;">
+    <!-- Incidents Table -->
+    <div class="incident-table-wrapper">
         <div class="table-wrapper">
             <table class="data-table">
                 <thead>
@@ -88,8 +389,12 @@
                         <tr>
                             <td><a href="{{ url_for('incidents.detail', id=incident.id) }}">{{ incident.incident_number }}</a></td>
                             <td>{{ incident.title }}</td>
-                            <td><span class="badge badge-{{ 'danger' if incident.priority == 'P1' else 'warning' if incident.priority == 'P2' else 'info' if incident.priority == 'P3' else 'secondary' }}">{{ incident.priority }}</span></td>
-                            <td><span class="badge badge-{{ 'info' if incident.status == 'new' else 'warning' if incident.status == 'in_progress' else 'success' if incident.status == 'resolved' else 'secondary' }}">{{ incident.status }}</span></td>
+                            <td>
+                                <span class="badge-priority {{ incident.priority|lower }}">{{ incident.priority }}</span>
+                            </td>
+                            <td>
+                                <span class="badge-status {{ incident.status|lower|replace(' ', '_') }}">{{ incident.status|replace('_', ' ')|title }}</span>
+                            </td>
                             <td>{{ incident.category }}</td>
                             <td>{{ incident.assigned_to or '-' }}</td>
                             <td>{{ incident.created_at }}</td>
@@ -105,8 +410,8 @@
                         <tr>
                             <td><a href="#">INC0012345</a></td>
                             <td>Database connection timeout on prod server</td>
-                            <td><span class="badge badge-danger">P1</span></td>
-                            <td><span class="badge badge-warning">In Progress</span></td>
+                            <td><span class="badge-priority p1 critical">P1</span></td>
+                            <td><span class="badge-status in_progress">In Progress</span></td>
                             <td>Database</td>
                             <td>John Doe</td>
                             <td>2024-01-15 10:30</td>
@@ -119,8 +424,8 @@
                         <tr>
                             <td><a href="#">INC0012344</a></td>
                             <td>API response time degradation</td>
-                            <td><span class="badge badge-warning">P2</span></td>
-                            <td><span class="badge badge-info">New</span></td>
+                            <td><span class="badge-priority p2 high">P2</span></td>
+                            <td><span class="badge-status new">New</span></td>
                             <td>Application</td>
                             <td>-</td>
                             <td>2024-01-15 09:45</td>
@@ -133,8 +438,8 @@
                         <tr>
                             <td><a href="#">INC0012343</a></td>
                             <td>SSL certificate expiring soon</td>
-                            <td><span class="badge badge-info">P3</span></td>
-                            <td><span class="badge badge-warning">In Progress</span></td>
+                            <td><span class="badge-priority p3 medium">P3</span></td>
+                            <td><span class="badge-status in_progress">In Progress</span></td>
                             <td>Security</td>
                             <td>Jane Smith</td>
                             <td>2024-01-14 14:20</td>
@@ -149,16 +454,16 @@
             </table>
         </div>
     </div>
-</div>
 
-<!-- Pagination -->
-<div class="pagination">
-    <div class="pagination-item disabled"><i class="fas fa-chevron-left"></i></div>
-    <div class="pagination-item active">1</div>
-    <div class="pagination-item">2</div>
-    <div class="pagination-item">3</div>
-    <div class="pagination-item">...</div>
-    <div class="pagination-item">10</div>
-    <div class="pagination-item"><i class="fas fa-chevron-right"></i></div>
+    <!-- Pagination -->
+    <div class="pagination" style="margin-top: 24px;">
+        <div class="pagination-item disabled"><i class="fas fa-chevron-left"></i></div>
+        <div class="pagination-item active">1</div>
+        <div class="pagination-item">2</div>
+        <div class="pagination-item">3</div>
+        <div class="pagination-item">...</div>
+        <div class="pagination-item">10</div>
+        <div class="pagination-item"><i class="fas fa-chevron-right"></i></div>
+    </div>
 </div>
 {% endblock %}

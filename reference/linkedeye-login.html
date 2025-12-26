@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LinkedEye-FinSpot | Enterprise ITSM Login</title>
+    <title>LinkedEye-FinSpot | Sign In</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
@@ -13,151 +13,121 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
             min-height: 100vh;
             display: flex;
-            background: #f4f6f9;
         }
 
-        /* Left Panel - Branding */
+        /* Left Panel - Blue Background */
         .left-panel {
-            width: 40%;
-            background: linear-gradient(135deg, #0f1c3f 0%, #1a365d 50%, #4c1d95 100%);
+            flex: 1;
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d4a6f 50%, #1e3a5f 100%);
             display: flex;
             flex-direction: column;
             justify-content: center;
-            align-items: center;
-            padding: 40px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .left-panel::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-            opacity: 0.5;
-        }
-
-        .brand-content {
-            position: relative;
-            z-index: 1;
-            text-align: center;
+            padding: 60px;
             color: #fff;
         }
 
-        .logo-container {
-            margin-bottom: 40px;
+        .brand-section {
+            margin-bottom: 60px;
         }
 
-        .logo-icon {
-            width: 100px;
-            height: 100px;
-            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
-            border-radius: 24px;
+        .brand-logo {
+            width: 64px;
+            height: 64px;
+            background: #fff;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 20px;
-            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.3);
-            animation: pulse 2s ease-in-out infinite;
+            margin-bottom: 24px;
         }
 
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
+        .brand-logo span {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1e3a5f;
         }
 
-        .logo-icon i {
-            font-size: 48px;
-            color: #fff;
-        }
-
-        .brand-title {
+        .brand-name {
             font-size: 32px;
             font-weight: 700;
             margin-bottom: 8px;
-            letter-spacing: -0.5px;
         }
 
-        .brand-subtitle {
-            font-size: 14px;
-            opacity: 0.8;
-            font-weight: 400;
-            margin-bottom: 50px;
+        .brand-tagline {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.8);
         }
 
+        /* Features List */
         .features-list {
-            text-align: left;
-            max-width: 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
         }
 
         .feature-item {
             display: flex;
-            align-items: flex-start;
-            margin-bottom: 24px;
-            opacity: 0.9;
+            align-items: center;
+            gap: 16px;
         }
 
         .feature-icon {
-            width: 40px;
-            height: 40px;
-            background: rgba(255,255,255,0.1);
+            width: 44px;
+            height: 44px;
             border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-right: 16px;
-            flex-shrink: 0;
-        }
-
-        .feature-icon i {
             font-size: 18px;
-            color: #60a5fa;
         }
 
-        .feature-text h4 {
-            font-size: 14px;
-            font-weight: 600;
-            margin-bottom: 4px;
+        .feature-icon.yellow {
+            background: #fbbf24;
+            color: #1e3a5f;
         }
 
-        .feature-text p {
-            font-size: 12px;
-            opacity: 0.7;
-            line-height: 1.4;
+        .feature-icon.pink {
+            background: linear-gradient(135deg, #ec4899, #8b5cf6);
+            color: #fff;
         }
 
-        .environment-badge {
-            position: absolute;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(255,255,255,0.1);
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 11px;
-            color: rgba(255,255,255,0.7);
+        .feature-icon.orange {
+            background: #f97316;
+            color: #fff;
         }
 
-        /* Right Panel - Form */
+        .feature-icon.green {
+            background: #22c55e;
+            color: #fff;
+        }
+
+        .feature-icon.blue {
+            background: #3b82f6;
+            color: #fff;
+        }
+
+        .feature-text {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Right Panel - Login Form */
         .right-panel {
-            width: 60%;
+            width: 520px;
+            min-width: 520px;
+            background: #fff;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            align-items: center;
-            padding: 40px;
-            background: #fff;
+            padding: 60px;
         }
 
         .login-form-container {
             width: 100%;
-            max-width: 420px;
+            max-width: 400px;
         }
 
         .form-header {
@@ -165,97 +135,57 @@
         }
 
         .form-header h1 {
-            font-size: 28px;
+            font-size: 32px;
             font-weight: 700;
-            color: #0f1c3f;
+            color: #111827;
             margin-bottom: 8px;
         }
 
         .form-header p {
-            font-size: 14px;
-            color: #6b7785;
+            font-size: 15px;
+            color: #6b7280;
+            line-height: 1.5;
         }
 
-        .demo-credentials {
-            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-            border: 1px solid #f59e0b;
-            border-radius: 8px;
-            padding: 12px 16px;
-            margin-bottom: 24px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .demo-credentials i {
-            color: #d97706;
-            font-size: 18px;
-        }
-
-        .demo-credentials div {
-            flex: 1;
-        }
-
-        .demo-credentials strong {
-            display: block;
-            font-size: 12px;
-            color: #92400e;
-            margin-bottom: 2px;
-        }
-
-        .demo-credentials span {
-            font-size: 13px;
-            color: #78350f;
-            font-family: 'Courier New', monospace;
-        }
-
+        /* Form Elements */
         .form-group {
             margin-bottom: 20px;
         }
 
-        .form-group label {
+        .form-label {
             display: block;
-            font-size: 13px;
-            font-weight: 600;
+            font-size: 14px;
+            font-weight: 500;
             color: #374151;
             margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 15px;
+            color: #111827;
+            background: #fff;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-input::placeholder {
+            color: #9ca3af;
         }
 
         .input-wrapper {
             position: relative;
         }
 
-        .input-wrapper i {
-            position: absolute;
-            left: 14px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #9ca3af;
-            font-size: 16px;
-        }
-
-        .input-wrapper input {
-            width: 100%;
-            padding: 14px 14px 14px 44px;
-            border: 2px solid #e5e7eb;
-            border-radius: 8px;
-            font-size: 14px;
-            transition: all 0.2s;
-            background: #f9fafb;
-        }
-
-        .input-wrapper input:focus {
-            outline: none;
-            border-color: #3b82f6;
-            background: #fff;
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
-        }
-
-        .input-wrapper input.error {
-            border-color: #ef4444;
-        }
-
-        .password-toggle {
+        .input-wrapper .toggle-password {
             position: absolute;
             right: 14px;
             top: 50%;
@@ -267,28 +197,9 @@
             padding: 4px;
         }
 
-        .password-toggle:hover {
+        .input-wrapper .toggle-password:hover {
             color: #6b7280;
         }
-
-        .password-strength {
-            margin-top: 8px;
-            height: 4px;
-            background: #e5e7eb;
-            border-radius: 2px;
-            overflow: hidden;
-        }
-
-        .password-strength-bar {
-            height: 100%;
-            width: 0%;
-            transition: all 0.3s;
-            border-radius: 2px;
-        }
-
-        .password-strength-bar.weak { width: 33%; background: #ef4444; }
-        .password-strength-bar.medium { width: 66%; background: #f59e0b; }
-        .password-strength-bar.strong { width: 100%; background: #10b981; }
 
         .form-options {
             display: flex;
@@ -305,20 +216,21 @@
         }
 
         .remember-me input[type="checkbox"] {
-            width: 16px;
-            height: 16px;
-            accent-color: #3b82f6;
+            width: 18px;
+            height: 18px;
+            border-radius: 4px;
+            border: 1px solid #d1d5db;
             cursor: pointer;
         }
 
         .remember-me span {
-            font-size: 13px;
-            color: #6b7280;
+            font-size: 14px;
+            color: #374151;
         }
 
         .forgot-password {
-            font-size: 13px;
-            color: #3b82f6;
+            font-size: 14px;
+            color: #2563eb;
             text-decoration: none;
             font-weight: 500;
         }
@@ -327,130 +239,107 @@
             text-decoration: underline;
         }
 
-        .login-btn {
+        /* Sign in Button */
+        .btn-signin {
             width: 100%;
             padding: 14px;
-            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            background: #1e3a5f;
             color: #fff;
             border: none;
             border-radius: 8px;
-            font-size: 15px;
+            font-size: 16px;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
+            margin-bottom: 24px;
         }
 
-        .login-btn:hover {
-            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        .btn-signin:hover {
+            background: #15304f;
         }
 
-        .login-btn:active {
-            transform: translateY(0);
+        .btn-signin:active {
+            transform: scale(0.98);
         }
 
-        .login-btn.loading {
-            pointer-events: none;
-            opacity: 0.8;
-        }
-
-        .login-btn .spinner {
-            width: 18px;
-            height: 18px;
-            border: 2px solid rgba(255,255,255,0.3);
-            border-top-color: #fff;
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-            display: none;
-        }
-
-        .login-btn.loading .spinner {
-            display: block;
-        }
-
-        .login-btn.loading .btn-text {
-            display: none;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
+        /* Divider */
         .divider {
-            display: flex;
-            align-items: center;
-            margin: 28px 0;
-            color: #9ca3af;
-            font-size: 13px;
+            position: relative;
+            text-align: center;
+            margin: 24px 0;
         }
 
-        .divider::before,
-        .divider::after {
+        .divider::before {
             content: '';
-            flex: 1;
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
             height: 1px;
             background: #e5e7eb;
         }
 
         .divider span {
-            padding: 0 16px;
-        }
-
-        .sso-buttons {
-            display: flex;
-            gap: 12px;
-            margin-bottom: 24px;
-        }
-
-        .sso-btn {
-            flex: 1;
-            padding: 12px;
-            border: 2px solid #e5e7eb;
-            border-radius: 8px;
+            position: relative;
             background: #fff;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            font-size: 13px;
-            font-weight: 500;
-            color: #374151;
-            transition: all 0.2s;
-        }
-
-        .sso-btn:hover {
-            border-color: #d1d5db;
-            background: #f9fafb;
-        }
-
-        .sso-btn img {
-            width: 20px;
-            height: 20px;
-        }
-
-        .sso-btn.microsoft { border-color: #0078d4; }
-        .sso-btn.microsoft:hover { background: rgba(0, 120, 212, 0.05); }
-
-        .sso-btn.google { border-color: #ea4335; }
-        .sso-btn.google:hover { background: rgba(234, 67, 53, 0.05); }
-
-        .sso-btn.okta { border-color: #007dc1; }
-        .sso-btn.okta:hover { background: rgba(0, 125, 193, 0.05); }
-
-        .signup-link {
-            text-align: center;
+            padding: 0 16px;
             font-size: 14px;
             color: #6b7280;
         }
 
+        /* SSO Buttons */
+        .sso-buttons {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .btn-sso {
+            flex: 1;
+            padding: 12px 16px;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #374151;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.2s;
+        }
+
+        .btn-sso:hover {
+            background: #f9fafb;
+            border-color: #d1d5db;
+        }
+
+        .btn-sso .icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+        }
+
+        .btn-sso .icon.microsoft {
+            background: #00a4ef;
+        }
+
+        .btn-sso .icon.google {
+            background: #ea4335;
+        }
+
+        /* Sign up link */
+        .signup-link {
+            text-align: center;
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 24px;
+        }
+
         .signup-link a {
-            color: #3b82f6;
+            color: #2563eb;
             text-decoration: none;
             font-weight: 600;
         }
@@ -459,45 +348,51 @@
             text-decoration: underline;
         }
 
-        .error-message {
-            background: #fef2f2;
-            border: 1px solid #fecaca;
-            color: #dc2626;
-            padding: 12px 16px;
+        /* Demo Credentials Box */
+        .demo-credentials {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
             border-radius: 8px;
+            padding: 16px;
+        }
+
+        .demo-credentials h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1e40af;
+            margin-bottom: 8px;
+        }
+
+        .demo-credentials p {
             font-size: 13px;
-            margin-bottom: 16px;
-            display: none;
+            color: #1e40af;
+            margin: 4px 0;
         }
 
-        .error-message.show {
-            display: flex;
-            align-items: center;
-            gap: 10px;
+        .demo-credentials span {
+            color: #374151;
         }
 
-        .error-message i {
-            font-size: 16px;
+        /* Loading state */
+        .btn-signin.loading {
+            pointer-events: none;
+            opacity: 0.8;
         }
 
-        /* Footer */
-        .login-footer {
-            position: absolute;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            text-align: center;
-            color: #9ca3af;
-            font-size: 12px;
+        .btn-signin.loading::after {
+            content: '';
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid #fff;
+            border-top-color: transparent;
+            border-radius: 50%;
+            margin-left: 8px;
+            animation: spin 0.8s linear infinite;
         }
 
-        .login-footer a {
-            color: #6b7280;
-            text-decoration: none;
-        }
-
-        .login-footer a:hover {
-            text-decoration: underline;
+        @keyframes spin {
+            to { transform: rotate(360deg); }
         }
 
         /* Responsive */
@@ -507,12 +402,13 @@
             }
             .right-panel {
                 width: 100%;
+                min-width: auto;
             }
         }
 
         @media (max-width: 480px) {
             .right-panel {
-                padding: 20px;
+                padding: 30px;
             }
             .sso-buttons {
                 flex-direction: column;
@@ -521,59 +417,47 @@
     </style>
 </head>
 <body>
-    <!-- Left Panel - Branding -->
+    <!-- Left Panel - Branding & Features -->
     <div class="left-panel">
-        <div class="brand-content">
-            <div class="logo-container">
-                <div class="logo-icon">
-                    <i class="fas fa-eye"></i>
-                </div>
-                <h1 class="brand-title">LinkedEye-FinSpot</h1>
-                <p class="brand-subtitle">Enterprise ITSM & Monitoring Platform</p>
+        <div class="brand-section">
+            <div class="brand-logo">
+                <span>LE</span>
             </div>
-
-            <div class="features-list">
-                <div class="feature-item">
-                    <div class="feature-icon">
-                        <i class="fas fa-bell"></i>
-                    </div>
-                    <div class="feature-text">
-                        <h4>Incident Management</h4>
-                        <p>Real-time alerts with Prometheus & Grafana integration</p>
-                    </div>
-                </div>
-                <div class="feature-item">
-                    <div class="feature-icon">
-                        <i class="fas fa-code-branch"></i>
-                    </div>
-                    <div class="feature-text">
-                        <h4>Change Management</h4>
-                        <p>CAB workflows with approval chains and audit trails</p>
-                    </div>
-                </div>
-                <div class="feature-item">
-                    <div class="feature-icon">
-                        <i class="fas fa-robot"></i>
-                    </div>
-                    <div class="feature-text">
-                        <h4>Auto-Remediation</h4>
-                        <p>StackStorm powered runbooks for instant response</p>
-                    </div>
-                </div>
-                <div class="feature-item">
-                    <div class="feature-icon">
-                        <i class="fas fa-network-wired"></i>
-                    </div>
-                    <div class="feature-text">
-                        <h4>Network Topology</h4>
-                        <p>Live infrastructure visualization with CMDB</p>
-                    </div>
-                </div>
-            </div>
+            <h1 class="brand-name">LinkedEye-FinSpot</h1>
+            <p class="brand-tagline">Enterprise Incident Management Platform</p>
         </div>
 
-        <div class="environment-badge">
-            <i class="fas fa-server"></i> Production Environment • fs-mum-indmoney-prod-le
+        <div class="features-list">
+            <div class="feature-item">
+                <div class="feature-icon yellow">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <span class="feature-text">Real-time incident tracking and resolution</span>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon pink">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <span class="feature-text">Advanced analytics and reporting</span>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon orange">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <span class="feature-text">Automated notifications and alerts</span>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon green">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <span class="feature-text">Enterprise-grade security</span>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon blue">
+                    <i class="fas fa-link"></i>
+                </div>
+                <span class="feature-text">DevOps integration ready</span>
+            </div>
         </div>
     </div>
 
@@ -581,46 +465,23 @@
     <div class="right-panel">
         <div class="login-form-container">
             <div class="form-header">
-                <h1>Welcome back</h1>
-                <p>Sign in to continue to LinkedEye-FinSpot</p>
+                <h1>Welcome Back</h1>
+                <p>Sign in to access your incident management dashboard</p>
             </div>
 
-            <!-- Demo Credentials -->
-            <div class="demo-credentials">
-                <i class="fas fa-info-circle"></i>
-                <div>
-                    <strong>Demo Credentials</strong>
-                    <span>admin@finspot.com / Admin@123</span>
-                </div>
-            </div>
-
-            <!-- Error Message -->
-            <div class="error-message" id="errorMessage">
-                <i class="fas fa-exclamation-circle"></i>
-                <span>Invalid email or password. Please try again.</span>
-            </div>
-
-            <!-- Login Form -->
             <form id="loginForm">
                 <div class="form-group">
-                    <label for="email">Email Address</label>
-                    <div class="input-wrapper">
-                        <i class="fas fa-envelope"></i>
-                        <input type="email" id="email" name="email" placeholder="Enter your email" required autofocus>
-                    </div>
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-input" id="email" placeholder="Enter your email" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="password">Password</label>
+                    <label class="form-label">Password</label>
                     <div class="input-wrapper">
-                        <i class="fas fa-lock"></i>
-                        <input type="password" id="password" name="password" placeholder="Enter your password" required>
-                        <button type="button" class="password-toggle" onclick="togglePassword()">
-                            <i class="fas fa-eye" id="toggleIcon"></i>
+                        <input type="password" class="form-input" id="password" placeholder="Enter your password" required>
+                        <button type="button" class="toggle-password" id="togglePassword">
+                            <i class="fas fa-eye-slash"></i>
                         </button>
-                    </div>
-                    <div class="password-strength">
-                        <div class="password-strength-bar" id="strengthBar"></div>
                     </div>
                 </div>
 
@@ -629,152 +490,94 @@
                         <input type="checkbox" id="rememberMe">
                         <span>Remember me</span>
                     </label>
-                    <a href="#" class="forgot-password">Forgot password?</a>
+                    <a href="#" class="forgot-password">Forgot Password?</a>
                 </div>
 
-                <button type="submit" class="login-btn" id="loginBtn">
-                    <span class="spinner"></span>
-                    <span class="btn-text">Sign In</span>
-                </button>
+                <button type="submit" class="btn-signin" id="signinBtn">Sign In</button>
             </form>
 
             <div class="divider">
                 <span>or continue with</span>
             </div>
 
-            <!-- SSO Buttons -->
             <div class="sso-buttons">
-                <button class="sso-btn microsoft" onclick="ssoLogin('microsoft')">
-                    <svg width="20" height="20" viewBox="0 0 21 21">
-                        <rect x="1" y="1" width="9" height="9" fill="#f25022"/>
-                        <rect x="11" y="1" width="9" height="9" fill="#7fba00"/>
-                        <rect x="1" y="11" width="9" height="9" fill="#00a4ef"/>
-                        <rect x="11" y="11" width="9" height="9" fill="#ffb900"/>
-                    </svg>
+                <button type="button" class="btn-sso" onclick="ssoLogin('microsoft')">
+                    <span class="icon microsoft"></span>
                     Microsoft
                 </button>
-                <button class="sso-btn google" onclick="ssoLogin('google')">
-                    <svg width="20" height="20" viewBox="0 0 24 24">
-                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
-                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
-                    </svg>
+                <button type="button" class="btn-sso" onclick="ssoLogin('google')">
+                    <span class="icon google"></span>
                     Google
-                </button>
-                <button class="sso-btn okta" onclick="ssoLogin('okta')">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="#007dc1">
-                        <path d="M12 0C5.389 0 0 5.389 0 12s5.389 12 12 12 12-5.389 12-12S18.611 0 12 0zm0 18c-3.314 0-6-2.686-6-6s2.686-6 6-6 6 2.686 6 6-2.686 6-6 6z"/>
-                    </svg>
-                    Okta SSO
                 </button>
             </div>
 
             <p class="signup-link">
-                Don't have an account? <a href="linkedeye-register.html">Create one now</a>
+                Don't have an account? <a href="#">Sign up for free</a>
             </p>
-        </div>
 
-        <div class="login-footer">
-            <p>&copy; 2025 FinSpot Technologies. All rights reserved.</p>
-            <p><a href="#">Privacy Policy</a> • <a href="#">Terms of Service</a> • <a href="#">Support</a></p>
+            <div class="demo-credentials">
+                <h4>Demo Credentials</h4>
+                <p><strong>Email:</strong> <span>admin@linkedeye-finspot.com</span></p>
+                <p><strong>Password:</strong> <span>admin123</span></p>
+            </div>
         </div>
     </div>
 
     <script>
-        // Toggle Password Visibility
-        function togglePassword() {
-            const passwordInput = document.getElementById('password');
-            const toggleIcon = document.getElementById('toggleIcon');
+        // Toggle password visibility
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const password = document.getElementById('password');
+            const icon = this.querySelector('i');
 
-            if (passwordInput.type === 'password') {
-                passwordInput.type = 'text';
-                toggleIcon.classList.remove('fa-eye');
-                toggleIcon.classList.add('fa-eye-slash');
+            if (password.type === 'password') {
+                password.type = 'text';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
             } else {
-                passwordInput.type = 'password';
-                toggleIcon.classList.remove('fa-eye-slash');
-                toggleIcon.classList.add('fa-eye');
-            }
-        }
-
-        // Password Strength Indicator
-        document.getElementById('password').addEventListener('input', function(e) {
-            const password = e.target.value;
-            const strengthBar = document.getElementById('strengthBar');
-
-            let strength = 0;
-            if (password.length >= 8) strength++;
-            if (/[A-Z]/.test(password)) strength++;
-            if (/[0-9]/.test(password)) strength++;
-            if (/[^A-Za-z0-9]/.test(password)) strength++;
-
-            strengthBar.className = 'password-strength-bar';
-            if (strength <= 1) {
-                strengthBar.classList.add('weak');
-            } else if (strength <= 2) {
-                strengthBar.classList.add('medium');
-            } else {
-                strengthBar.classList.add('strong');
+                password.type = 'password';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
             }
         });
 
-        // Form Submission
+        // Form submission
         document.getElementById('loginForm').addEventListener('submit', function(e) {
             e.preventDefault();
 
-            const email = document.getElementById('email').value;
-            const password = document.getElementById('password').value;
-            const loginBtn = document.getElementById('loginBtn');
-            const errorMessage = document.getElementById('errorMessage');
+            const signinBtn = document.getElementById('signinBtn');
+            signinBtn.classList.add('loading');
+            signinBtn.textContent = 'Signing in';
 
-            // Hide previous errors
-            errorMessage.classList.remove('show');
-
-            // Show loading state
-            loginBtn.classList.add('loading');
-
-            // Simulate authentication
+            // Simulate API call
             setTimeout(() => {
-                // Demo credential check
-                if (email === 'admin@finspot.com' && password === 'Admin@123') {
-                    // Success - redirect to dashboard
-                    localStorage.setItem('linkedeye_user', JSON.stringify({
-                        email: email,
-                        name: 'Rajkumar Madhu',
-                        role: 'Admin',
-                        team: 'Infrastructure Operations',
-                        loginTime: new Date().toISOString()
-                    }));
-                    window.location.href = 'linkedeye-dashboard.html';
+                const email = document.getElementById('email').value;
+                const rememberMe = document.getElementById('rememberMe').checked;
+
+                // Store user session
+                const userData = {
+                    email: email,
+                    name: 'Rajkumar M.',
+                    role: 'Sr. DevOps Engineer',
+                    avatar: 'RM',
+                    loginTime: new Date().toISOString()
+                };
+
+                if (rememberMe) {
+                    localStorage.setItem('linkedeye_user', JSON.stringify(userData));
                 } else {
-                    // Failed
-                    loginBtn.classList.remove('loading');
-                    errorMessage.classList.add('show');
-                    document.getElementById('password').classList.add('error');
+                    sessionStorage.setItem('linkedeye_user', JSON.stringify(userData));
                 }
+
+                // Redirect to dashboard
+                window.location.href = 'linkedeye-dashboard.html';
             }, 1500);
         });
 
-        // SSO Login Handler
+        // SSO Login
         function ssoLogin(provider) {
-            console.log('Initiating SSO login with:', provider);
-            // In production, this would redirect to Keycloak/Identity Provider
-            alert(`SSO login with ${provider} - Redirecting to identity provider...`);
+            console.log('Initiating SSO with:', provider);
+            alert('SSO with ' + provider + ' would be initiated here');
         }
-
-        // Auto-fill demo credentials on double-click
-        document.querySelector('.demo-credentials').addEventListener('dblclick', function() {
-            document.getElementById('email').value = 'admin@finspot.com';
-            document.getElementById('password').value = 'Admin@123';
-        });
-
-        // Enter key navigation
-        document.getElementById('email').addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
-                document.getElementById('password').focus();
-            }
-        });
     </script>
 </body>
 </html>
